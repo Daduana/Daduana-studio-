@@ -1,112 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090713">
-  <title>Daduana Studio — ASCII Media Lab</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090713">
+<title>Daduana Studio — ASCII Media Lab</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="gate" class="gate">
-    <div class="gate-card">
-      <div class="crown">♛</div>
-      <p class="eyebrow">PRIVATE CREATIVE ACCESS</p>
-      <h1>DADUANA <span>STUDIO</span></h1>
-      <p class="muted">Turn pictures & videos into animated ASCII art.</p>
-      <label for="accessCode">ACCESS CODE</label>
-      <input id="accessCode" type="password" autocomplete="off" placeholder="Enter your access code">
-      <button id="unlockBtn" class="primary wide">UNLOCK STUDIO <span>→</span></button>
-      <p id="gateMessage" class="message" aria-live="polite"></p>
-      <div class="gate-foot">20 one-time guest codes · Private admin access</div>
-    </div>
+
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="logo">♛</div>
+    <p class="eyebrow">PRIVATE CREATIVE ACCESS</p>
+    <h1>DADUANA <span>STUDIO</span></h1>
+    <p>Transform images and videos into living ASCII art.</p>
+    <input id="accessCode" type="password" placeholder="Enter access code">
+    <button id="unlockBtn" class="primary">UNLOCK STUDIO →</button>
+    <p id="gateMessage"></p>
+    <small>20 one-time guest codes · Private admin access</small>
   </div>
+</div>
 
-  <main id="app" class="app hidden">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">♛</div>
-        <div><strong>DADUANA <span>STUDIO</span></strong><small>ASCII MEDIA LAB</small></div>
+<main id="app" class="hidden">
+  <header>
+    <div class="brand">♛ <span>DADUANA <b>STUDIO</b></span></div>
+    <div class="status"><i></i> SYSTEM ONLINE</div>
+  </header>
+
+  <section class="intro">
+    <p>✦ DADUANA CREATIVE LAB ✦</p>
+    <h1>MEDIA INTO <span>ASCII.</span></h1>
+    <small>Every pixel has a character.</small>
+  </section>
+
+  <section class="workspace">
+
+    <aside class="panel controls">
+      <h3>01 / MEDIA INPUT</h3>
+
+      <div class="tabs">
+        <button class="tab active" data-kind="image">IMAGE</button>
+        <button class="tab" data-kind="video">VIDEO</button>
       </div>
-      <div class="top-status"><i></i> SYSTEM READY <span id="accessLabel">GUEST ACCESS</span></div>
-    </header>
 
-    <section class="hero">
-      <div class="eyebrow">✦ YOUR CREATIVE PLAYGROUND ✦</div>
-      <h1>TURN MEDIA INTO <span>ASCII ART.</span></h1>
-      <p>Transform pictures and videos into living character art.</p>
+      <label class="upload" for="mediaFile">
+        <strong>＋</strong>
+        <b>SELECT MEDIA</b>
+        <small id="fileTypes">PNG · JPG · WEBP</small>
+      </label>
+      <input id="mediaFile" type="file" accept="image/*" hidden>
+      <p id="fileInfo">No file selected</p>
+
+      <div class="divider"></div>
+      <h3>02 / RENDER ENGINE</h3>
+      <p class="description">Automatic monochrome processing.</p>
+
+      <button id="convertBtn" class="primary" disabled>
+        GENERATE ASCII
+      </button>
+
+      <div class="engine-info">
+        <span>IMAGE MODE</span><b>GRAYSCALE</b>
+        <span>DETAIL ENGINE</span><b>HIGH</b>
+        <span>RENDER STYLE</span><b>PROGRESSIVE</b>
+      </div>
+    </aside>
+
+    <section class="panel viewer">
+      <div class="viewer-head">
+        <div><i></i> LIVE PREVIEW</div>
+        <button id="fullscreenBtn">⛶</button>
+      </div>
+
+      <div id="stage">
+        <div id="placeholder">
+          <strong>⟡</strong>
+          <b>AWAITING MEDIA</b>
+          <small>Your artwork will appear here.</small>
+        </div>
+        <pre id="asciiOutput"></pre>
+      </div>
+
+      <div class="playback">
+        <button id="playBtn" disabled>▶</button>
+        <div class="track"><div id="progress"></div></div>
+        <span id="timeLabel">00:00</span>
+        <label><input id="audioToggle" type="checkbox" checked> AUDIO</label>
+      </div>
+
+      <div class="actions">
+        <button id="restartBtn" disabled>↻ RESTART</button>
+        <button id="clearBtn">CLEAR</button>
+        <button id="saveTxtBtn" disabled>↓ TXT</button>
+        <button id="savePngBtn" disabled>↓ PNG</button>
+        <button id="saveVideoBtn" disabled>↓ WEBM</button>
+      </div>
     </section>
 
-    <section class="workspace">
-      <aside class="panel left-panel">
-        <div class="panel-title"><span>01 / INPUT</span><b>MEDIA SOURCE</b></div>
-        <div class="tabs">
-          <button class="tab active" data-kind="image">▧ IMAGE</button>
-          <button class="tab" data-kind="video">▷ VIDEO</button>
-        </div>
-        <label class="dropzone" for="mediaFile">
-          <div class="upload-icon">⇧</div>
-          <strong>Drop media here</strong>
-          <small>or tap to browse your device</small>
-          <em id="fileTypes">PNG · JPG · WEBP</em>
-        </label>
-        <input id="mediaFile" type="file" accept="image/*" hidden>
-        <div class="file-info" id="fileInfo">No media selected</div>
-        <div class="panel-title sub-title"><span>02 / TUNE</span><b>IMAGE SETTINGS</b></div>
-        <div class="control"><div><label for="density">Character density</label><output id="densityOut">115</output></div><input id="density" type="range" min="45" max="190" value="115"></div>
-        <div class="control"><div><label for="contrast">Contrast</label><output id="contrastOut">1.2</output></div><input id="contrast" type="range" min="0.5" max="2.5" step="0.1" value="1.2"></div>
-        <div class="control"><div><label for="brightness">Brightness</label><output id="brightnessOut">0</output></div><input id="brightness" type="range" min="-80" max="80" value="0"></div>
-        <div class="control"><div><label for="fontSize">Character size</label><output id="fontSizeOut">7</output></div><input id="fontSize" type="range" min="4" max="12" value="7"></div>
-        <div class="control"><div><label for="colorMode">Color mode</label></div><select id="colorMode"><option value="green">Neon green</option><option value="purple">Electric purple</option><option value="white">White monochrome</option><option value="original">Original grayscale</option></select></div>
-        <button id="convertBtn" class="primary wide">✦ GENERATE ASCII</button>
-      </aside>
+    <aside class="panel output-panel">
+      <h3>03 / OUTPUT</h3>
 
-      <section class="panel stage-panel">
-        <div class="stage-head"><div><span class="live-dot"></span> LIVE PREVIEW <small id="previewState">AWAITING MEDIA</small></div><button id="fullscreenBtn" class="icon-btn" title="Fullscreen">⛶</button></div>
-        <div id="stage" class="stage">
-          <div class="placeholder"><div class="placeholder-mark">⟡</div><strong>YOUR ARTWORK APPEARS HERE</strong><small>Upload an image or video to begin</small></div>
-          <canvas id="artCanvas" hidden></canvas>
-          <pre id="asciiOutput" aria-label="ASCII artwork"></pre>
-        </div>
-        <div class="playbar">
-          <button id="playBtn" class="round-btn" disabled>▶</button>
-          <div class="timeline"><div id="progress"></div></div>
-          <span id="timeLabel">00:00</span>
-          <label class="audio-toggle"><input id="audioToggle" type="checkbox" checked> AUDIO</label>
-        </div>
-        <div class="stage-actions">
-          <button id="restartBtn" class="secondary" disabled>↻ RESTART</button>
-          <button id="clearBtn" class="secondary">CLEAR</button>
-          <button id="savePngBtn" class="secondary" disabled>↓ PNG</button>
-          <button id="saveTxtBtn" class="secondary" disabled>↓ TXT</button>
-          <button id="saveVideoBtn" class="secondary" disabled>↓ WEBM</button>
-        </div>
-        <video id="sourceVideo" playsinline hidden></video>
-        <img id="sourceImage" alt="" hidden>
-      </section>
+      <div class="info-card">
+        <span>▧</span>
+        <b>IMAGE EXPORT</b>
+        <small>Save your ASCII artwork.</small>
+        <button id="exportImageBtn" disabled>EXPORT IMAGE</button>
+      </div>
 
-      <aside class="panel right-panel">
-        <div class="panel-title"><span>03 / OUTPUT</span><b>QUICK ACTIONS</b></div>
-        <button class="action-card" id="fitBtn"><span>⌗</span><div><b>FIT TO SCREEN</b><small>Preserve original proportions</small></div></button>
-        <button class="action-card" id="compareBtn"><span>◐</span><div><b>ORIGINAL / ASCII</b><small>Toggle preview comparison</small></div></button>
-        <button class="action-card" id="loopBtn"><span>⟳</span><div><b>LOOP PLAYBACK</b><small>Repeat video preview</small></div><i class="switch on"></i></button>
-        <div class="panel-title sub-title"><span>04 / EXPORT</span><b>YOUR CREATION</b></div>
-        <div class="export-box"><div class="export-icon">▧</div><b>IMAGE EXPORT</b><small>Save your ASCII frame as PNG or TXT.</small><button id="exportImageBtn" class="secondary wide" disabled>EXPORT IMAGE</button></div>
-        <div class="export-box"><div class="export-icon">▷</div><b>VIDEO EXPORT</b><small>Record the animated ASCII canvas.</small><button id="exportVideoBtn" class="secondary wide" disabled>EXPORT VIDEO</button></div>
-        <div class="usage"><span>ACCESS STATUS</span><b id="usageStatus">READY TO CREATE</b><small id="usageDetail">Your studio session is active.</small></div>
-      </aside>
-    </section>
+      <div class="info-card">
+        <span>▷</span>
+        <b>VIDEO EXPORT</b>
+        <small>Record your animated artwork.</small>
+        <button id="exportVideoBtn" disabled>EXPORT VIDEO</button>
+      </div>
 
-    <section class="code-panel panel">
-      <div class="code-heading"><div><span class="live-dot"></span> LIVE CODE <small> / RENDER ENGINE</small></div><span>JAVASCRIPT</span></div>
-      <pre><span class="code-purple">function</span> <span class="code-green">renderAscii</span>(frame) {
-  <span class="code-purple">const</span> pixels = samplePixels(frame);
-  <span class="code-purple">const</span> chars = mapBrightnessToCharacters(pixels);
-  drawCharacterFrame(chars, canvas);
+      <div class="engine-info">
+        <span>ACCESS</span><b id="accessLabel">GUEST</b>
+        <span>STATUS</span><b id="usageStatus">READY</b>
+      </div>
+    </aside>
+  </section>
+
+  <section class="code-panel panel">
+    <div class="code-title"><i></i> RENDER ENGINE <span>LIVE SYSTEM</span></div>
+    <pre>function renderAscii(frame) {
+  const pixels = samplePixels(frame);
+  const grayscale = calculateLuminance(pixels);
+  const characters = mapBrightness(grayscale);
+  drawProgressiveFrame(characters);
 }</pre>
-    </section>
-    <footer>MADE WITH <span>♥</span> FOR DADUANA <small> · DADUANA STUDIO</small></footer>
-  </main>
-  <script src="script.js"></script>
+  </section>
+
+  <footer>MADE WITH ♥ FOR DADUANA · STUDIO</footer>
+</main>
+
+<video id="sourceVideo" playsinline hidden></video>
+
+<script src="script.js"></script>
 </body>
-</html>
+  </html>
+        
