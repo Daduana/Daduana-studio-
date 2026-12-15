@@ -1178,30 +1178,36 @@ stage.style.setProperty(
 
   // ---------- TEXT EXPORT ----------
 
-  function downloadFile(content, filename, type) {
-    const blob = new Blob([content], { type });
-    const url = URL.createObjectURL(blob);
+  
+function downloadFile(content, filename, type) {
+  const blob = content instanceof Blob
+    ? content
+    : new Blob([content], { type });
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
+  const url = URL.createObjectURL(blob);
 
-    document.body.appendChild(link);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.style.display = "none";
+  link.setAttribute("rel", "noopener");
+
+  document.body.appendChild(link);
+
+  try {
     link.click();
+    setMessage(generationMessage, "Download started. Check Chrome Downloads.");
+  } catch (error) {
+    window.open(url, "_blank");
+    setMessage(generationMessage, "Opening file. Use Chrome's menu to save it.");
+  }
+
+  setTimeout(() => {
     link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function exportText() {
-    if (!currentImageText) return;
-
-    downloadFile(
-      currentImageText,
-      "daduana-studio.txt",
-      "text/plain;charset=utf-8"
-    );
-  }
+    URL.revokeObjectURL(url);
+  }, 60000);
+}
+   
 
   // ---------- PNG EXPORT ----------
 
@@ -1492,43 +1498,43 @@ async function exportVideo() {
 
   // ---------- FULLSCREEN ----------
 
-async function toggleFullscreen() {
-  const element = stage;
 
-  if (!element) return;
+async function toggleFullscreen() {
+  if (!stage) return;
+
+  const isFullscreen =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.body.classList.contains("stage-fullscreen-fallback");
+
+  if (isFullscreen) {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen().catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+
+    document.body.classList.remove("stage-fullscreen-fallback");
+    return;
+  }
 
   try {
-    const isFullscreen =
-      document.fullscreenElement ||
-      document.webkitFullscreenElement;
-
-    if (isFullscreen) {
-      if (document.exitFullscreen) {
-        await document.exitFullscreen();
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
-      }
+    if (stage.requestFullscreen) {
+      await stage.requestFullscreen();
       return;
     }
 
-    if (element.requestFullscreen) {
-      await element.requestFullscreen();
-    } else if (element.webkitRequestFullscreen) {
-      element.webkitRequestFullscreen();
-    } else {
-      setMessage(
-        generationMessage,
-        "Fullscreen is not supported by this browser."
-      );
+    if (stage.webkitRequestFullscreen) {
+      stage.webkitRequestFullscreen();
+      return;
     }
-
   } catch (error) {
-    setMessage(
-      generationMessage,
-      "Fullscreen could not be opened. Try Chrome."
-    );
+    // Use the CSS fallback below.
   }
+
+  document.body.classList.add("stage-fullscreen-fallback");
 }
+   
    
   
   // ---------- ACCENT COLOR ----------
