@@ -32,8 +32,9 @@
 
   const convertBtn = $("convertBtn");
   const generationMessage = $("generationMessage");
+const exportMessage = $("exportMessage");
 
-  const stage = $("stage");
+const stage = $("stage");
   const placeholder = $("placeholder");
   const kakashiPortrait = $("kakashiPortrait");
   const asciiOutput = $("asciiOutput");
