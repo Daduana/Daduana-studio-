@@ -1,73 +1,47 @@
 
-/* ==========================================
-   DADUANA STUDIO
-   MAIN JAVASCRIPT — PART 1 OF 2
-========================================== */
+/* =====================================================
+   DADUANA STUDIO — SCRIPT.JS
+   PART 1 OF 2
+===================================================== */
 
+(() => {
 "use strict";
 
-/* ---------- SETTINGS ---------- */
+/* ---------------- CONFIGURATION ---------------- */
 
 const ADMIN_CODE = "KHANDANI";
 const AREEBA_CODE = "I AM AREEBA";
-const TOKEN_LIMIT = 3;
 const WHATSAPP_NUMBER = "923184493200";
+const TOKEN_LIMIT = 3;
 
 const USER_CODES = [
-  "DX7K-92PM-4QWA",
-  "N8TR-5VQ2-7LXC",
-  "M4KP-93WD-6RTA",
-  "Q2VN-8J5C-9HLM",
-  "7FWD-3RKP-8XAZ",
-  "N9HC-2T8M-5VQB",
-  "P6LX-4KQ9-7WNR",
-  "3JVA-7M5X-9QDP",
-  "T5QK-9B2N-6HWC",
-  "R8MD-6X3P-9KVA",
-  "W2CN-5L9Q-7TRJ",
-  "H7XP-3V4K-8MQD",
-  "4KRM-8N2T-6XVP",
-  "V9QJ-5D7C-8LXA",
-  "C6TW-2P8M-7RKN",
-  "8MZP-4H6V-9QJD",
-  "L3XN-7K9R-6WQC",
-  "D5VA-8Q2M-9JTP",
-  "Y4RK-9C3W-6NMX",
-  "2PHT-6V8J-9KQD",
-  "A7MX-4R9T-2KWP",
-  "B6QN-8D3V-5LJX",
-  "C9RP-2W7K-4MHT",
-  "D3VK-6X8Q-9NJA",
-  "E5TW-7P2M-8RKC",
-  "F8JL-3Q6N-5VXA",
-  "G2WD-9K4R-7MPC",
-  "H6VN-5T8J-3QXL",
-  "J9KP-4M2W-6RDA",
-  "K3XR-7N5Q-8VJC",
-  "L8QM-2D6T-9WPA",
-  "M5JC-8R3V-4XQN",
-  "N2WK-6P9D-7TLA",
-  "P4VX-3J8M-5QRC",
-  "Q7DA-9L2K-6WNP",
-  "R3MT-5X8V-2JQC",
-  "S9KP-4N6W-7DLA",
-  "T2QX-8M5R-3VJC",
-  "V6WL-9P3K-4DNT",
-  "W8RJ-2K7M-5XQA",
-  "X4NC-6V9T-3PLD",
-  "Y7MP-5Q2R-8KJW",
-  "Z3VK-9D4N-6XPA",
-  "A8QJ-2M5T-7RKC",
-  "B4LX-9W3P-6NVD",
-  "C7TN-5K2R-8JQM",
-  "D9WP-3V6X-4KLA",
-  "E2RM-8Q5J-7NVC",
-  "F6KD-4X9P-2WTA",
-  "G8VN-3J5Q-9MRC",
-  "H4PX-7T2K-6WNA"
+"DX7K-92PM-4QWA","N8TR-5VQ2-7LXC","M4KP-93WD-6RTA",
+"Q2VN-8J5C-9HLM","7FWD-3RKP-8XAZ","N9HC-2T8M-5VQB",
+"P6LX-4KQ9-7WNR","3JVA-7M5X-9QDP","T5QK-9B2N-6HWC",
+"R8MD-6X3P-9KVA","W2CN-5L9Q-7TRJ","H7XP-3V4K-8MQD",
+"4KRM-8N2T-6XVP","V9QJ-5D7C-8LXA","C6TW-2P8M-7RKN",
+"8MZP-4H6V-9QJD","L3XN-7K9R-6WQC","D5VA-8Q2M-9JTP",
+"Y4RK-9C3W-6NMX","2PHT-6V8J-9KQD","A7MX-4R9T-2KWP",
+"B6QN-8D3V-5LJX","C9RP-2W7K-4MHT","D3VK-6X8Q-9NJA",
+"E5TW-7P2M-8RKC","F8JL-3Q6N-5VXA","G2WD-9K4R-7MPC",
+"H6VN-5T8J-3QXL","J9KP-4M2W-6RDA","K3XR-7N5Q-8VJC",
+"L8QM-2D6T-9WPA","M5JC-8R3V-4XQN","N2WK-6P9D-7TLA",
+"P4VX-3J8M-5QRC","Q7DA-9L2K-6WNP","R3MT-5X8V-2JQC",
+"S9KP-4N6W-7DLA","T2QX-8M5R-3VJC","V6WL-9P3K-4DNT",
+"W8RJ-2K7M-5XQA","X4NC-6V9T-3PLD","Y7MP-5Q2R-8KJW",
+"Z3VK-9D4N-6XPA","A8QJ-2M5T-7RKC","B4LX-9W3P-6NVD",
+"C7TN-5K2R-8JQM","D9WP-3V6X-4KLA","E2RM-8Q5J-7NVC",
+"F6KD-4X9P-2WTA","G8VN-3J5Q-9MRC","H4PX-7T2K-6WNA"
 ];
 
-/* ---------- ELEMENTS ---------- */
+const PACKAGES = [
+{ name:"Mini", price:199, tokens:1, generations:3 },
+{ name:"Creator", price:499, tokens:3, generations:9 },
+{ name:"Pro Studio", price:699, tokens:5, generations:15 },
+{ name:"Ultimate", price:1499, tokens:10, generations:30 }
+];
+
+/* ---------------- ELEMENTS ---------------- */
 
 const $ = id => document.getElementById(id);
 
@@ -79,1359 +53,1136 @@ const gateMessage = $("gateMessage");
 
 const mediaFile = $("mediaFile");
 const convertBtn = $("convertBtn");
-const fileInfo = $("fileInfo");
-const fileTypes = $("fileTypes");
+const generationMessage = $("generationMessage");
 
-const stage = $("stage");
-const placeholder = $("placeholder");
-const kakashiPortrait = $("kakashiPortrait");
 const asciiOutput = $("asciiOutput");
-
-const accessLabel = $("accessLabel");
-const usageStatus = $("usageStatus");
-const remainingCount = $("remainingCount");
-
-const engineStatus = $("engineStatus");
-const engineProgress = $("engineProgress");
-const engineLog = $("engineLog");
-
-const outputStatus = $("outputStatus");
-const accessType = $("accessType");
+const placeholder = $("placeholder");
+const renderCanvas = $("renderCanvas");
+const stage = $("stage");
 
 const sourceVideo = $("sourceVideo");
-const fxCanvas = $("fxCanvas");
+const engineLog = $("engineLog");
 
-let currentKind = "image";
-let currentFile = null;
-let currentImage = null;
-let currentRows = [];
 let currentAccess = null;
-let isProcessing = false;
-let videoStream = null;
+let currentMode = "image";
+let currentImage = null;
+let currentVideoURL = null;
+let animationFrames = [];
 let animationTimer = null;
-let fireworksFrame = null;
-let fireworksParticles = [];
-let videoRecorder = null;
-let recordedChunks = [];
-let videoGenerationCommitted = false;
+let animationPlaying = false;
+let currentFrame = 0;
+let generationBusy = false;
+let outputText = "";
+let outputCanvas = null;
 
-/* ---------- SAFE STORAGE ---------- */
+/* ---------------- STORAGE ---------------- */
 
-function storageGet(key, fallback = null) {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : value;
-  } catch (error) {
-    return fallback;
-  }
+function readStorage(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+    } catch {
+        return fallback;
+    }
 }
 
-function storageSet(key, value) {
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch (error) {
-    return false;
-  }
+function writeStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
 }
 
-function storageRemove(key) {
-  try {
-    localStorage.removeItem(key);
-  } catch (error) {}
+let usedCodes = readStorage("ds_used_codes", []);
+let freeUsed = readStorage("ds_free_used", false);
+let tokenRemaining = 0;
+
+/* ---------------- MESSAGES ---------------- */
+
+function message(element, text, type = "") {
+    if (!element) return;
+    element.textContent = text;
+    element.className = type ? "message " + type : "message";
 }
 
-function readUsage() {
-  try {
-    return JSON.parse(storageGet("daduanaTokenUsage", "{}")) || {};
-  } catch (error) {
-    return {};
-  }
+function log(text) {
+    if (!engineLog) return;
+    const line = document.createElement("div");
+    line.textContent = "› " + text;
+    engineLog.prepend(line);
+    while (engineLog.children.length > 8) {
+        engineLog.lastChild.remove();
+    }
 }
 
-function saveUsage(data) {
-  storageSet("daduanaTokenUsage", JSON.stringify(data));
+/* ---------------- ACCESS SYSTEM ---------------- */
+
+function showDashboard() {
+    if (gate) gate.style.display = "none";
+    if (app) app.style.display = "block";
+    updateAccessDisplay();
 }
 
-function getFreeUsed() {
-  return storageGet("daduanaFreeImageUsed", "no") === "yes";
-}
-
-function setFreeUsed() {
-  storageSet("daduanaFreeImageUsed", "yes");
-}
-
-/* ---------- ACCESS SYSTEM ---------- */
-
-function normalizeCode(value) {
-  return String(value || "").trim().toUpperCase();
-}
-
-function getActiveToken() {
-  return storageGet("daduanaActiveToken", "");
-}
-
-function setActiveToken(code) {
-  storageSet("daduanaActiveToken", code);
-}
-
-function clearActiveToken() {
-  storageRemove("daduanaActiveToken");
-}
-
-function getTokenUses(code) {
-  const usage = readUsage();
-  return Number(usage[code] || 0);
-}
-
-function updateTokenUses(code, amount) {
-  const usage = readUsage();
-  usage[code] = Number(usage[code] || 0) + amount;
-  saveUsage(usage);
+function showGate() {
+    if (app) app.style.display = "none";
+    if (gate) gate.style.display = "flex";
+    if (accessCode) accessCode.value = "";
+    message(gateMessage, "Enter your access code.");
 }
 
 function updateAccessDisplay() {
-  if (!currentAccess) return;
+    const label = $("accessLabel");
+    const status = $("usageStatus");
+    const remaining = $("remainingCount");
+    const type = $("accessType");
 
-  if (currentAccess.type === "admin") {
-    if (accessLabel) accessLabel.textContent = "ADMIN ACCESS";
-    if (usageStatus) usageStatus.textContent = "Unlimited generations";
-    if (remainingCount) remainingCount.textContent = "∞";
-    return;
-  }
+    let name = "No active access";
+    let count = 0;
+    let statusText = "Locked";
 
-  if (currentAccess.type === "areeba") {
-    if (accessLabel) accessLabel.textContent = "AREEBA MODE";
-    if (usageStatus) usageStatus.textContent = "Unlimited generations";
-    if (remainingCount) remainingCount.textContent = "∞";
-    return;
-  }
-
-  if (currentAccess.type === "free") {
-    if (accessLabel) accessLabel.textContent = "FREE IMAGE ACCESS";
-    if (usageStatus) usageStatus.textContent = "One free image";
-    if (remainingCount) remainingCount.textContent = "1";
-    return;
-  }
-
-  if (currentAccess.type === "token") {
-    const used = getTokenUses(currentAccess.code);
-    const remaining = Math.max(0, TOKEN_LIMIT - used);
-
-    if (accessLabel) accessLabel.textContent = "TOKEN ACCESS";
-    if (usageStatus) {
-      usageStatus.textContent = remaining + " generations remaining";
+    if (currentAccess === "admin") {
+        name = "Administrator";
+        count = "∞";
+        statusText = "Unlimited access";
+    } else if (currentAccess === "areeba") {
+        name = "Areeba Mode";
+        count = "∞";
+        statusText = "Unlimited access";
+    } else if (currentAccess === "token") {
+        name = "Token Access";
+        count = tokenRemaining;
+        statusText = tokenRemaining + " generations remaining";
+    } else if (currentAccess === "free") {
+        name = "Free Image";
+        count = freeUsed ? 0 : 1;
+        statusText = freeUsed ? "Free generation used" : "One free image available";
     }
-    if (remainingCount) remainingCount.textContent = remaining;
-  }
-}
 
-function showGateMessage(message, isError = false) {
-  if (!gateMessage) return;
-  gateMessage.textContent = message;
-  gateMessage.style.color = isError ? "#fb7185" : "#67e8f9";
-}
-
-function openStudio() {
-  if (gate) gate.style.display = "none";
-  if (app) app.style.display = "block";
-  document.body.style.overflowY = "auto";
-  updateAccessDisplay();
-  drawKakashi();
+    if (label) label.textContent = name;
+    if (status) status.textContent = statusText;
+    if (remaining) remaining.textContent = count;
+    if (type) type.textContent = name;
 }
 
 function unlockAccess() {
-  const entered = normalizeCode(accessCode ? accessCode.value : "");
+    const code = (accessCode?.value || "").trim().toUpperCase();
 
-  if (!entered) {
-    showGateMessage("Please enter an access code.", true);
-    return;
-  }
-
-  /* AREEBA SECRET ACCESS */
-
-  if (entered === AREEBA_CODE) {
-    currentAccess = { type: "areeba" };
-    clearActiveToken();
-    openStudio();
-    showAreebaWelcome();
-    logEngine("AREEBA MODE ACTIVATED");
-    return;
-  }
-
-  /* ADMIN ACCESS */
-
-  if (entered === ADMIN_CODE) {
-    currentAccess = { type: "admin" };
-    clearActiveToken();
-    openStudio();
-    logEngine("ADMIN ACCESS GRANTED");
-    return;
-  }
-
-  /* EXISTING ACTIVE TOKEN */
-
-  const active = getActiveToken();
-
-  if (active && active === entered && USER_CODES.includes(active)) {
-    if (getTokenUses(active) >= TOKEN_LIMIT) {
-      clearActiveToken();
-    } else {
-      currentAccess = { type: "token", code: active };
-      openStudio();
-      return;
-    }
-  }
-
-  /* NEW TOKEN */
-
-  if (USER_CODES.includes(entered)) {
-    if (getTokenUses(entered) >= TOKEN_LIMIT) {
-      showGateMessage("This token has already been fully used.", true);
-      return;
+    if (!code) {
+        if (!freeUsed) {
+            currentAccess = "free";
+            showDashboard();
+            message(generationMessage, "Your free image generation is ready.");
+            log("Free image access activated.");
+        } else {
+            message(gateMessage, "Your free generation has already been used. Enter a token code.");
+        }
+        return;
     }
 
-    setActiveToken(entered);
-    currentAccess = { type: "token", code: entered };
-    openStudio();
-    logEngine("TOKEN ACCEPTED");
-    return;
-  }
+    if (code === ADMIN_CODE) {
+        currentAccess = "admin";
+        showDashboard();
+        message(generationMessage, "Administrator access activated.");
+        log("Administrator access granted.");
+        const controls = $("adminControls");
+        if (controls) controls.style.display = "block";
+        return;
+    }
 
-  showGateMessage("Invalid code. Please check and try again.", true);
+    if (code === AREEBA_CODE) {
+        currentAccess = "areeba";
+        showDashboard();
+        message(generationMessage, "Welcome, Areeba!");
+        log("Areeba access activated.");
+        showAreebaWelcome();
+        return;
+    }
+
+    if (USER_CODES.includes(code)) {
+        if (usedCodes.includes(code)) {
+            message(gateMessage, "This token has already been used.");
+            return;
+        }
+
+        usedCodes.push(code);
+        writeStorage("ds_used_codes", usedCodes);
+
+        currentAccess = "token";
+        tokenRemaining = TOKEN_LIMIT;
+
+        showDashboard();
+        message(generationMessage, "Token activated. You have 3 generations.");
+        log("A new three-generation token was activated.");
+        return;
+    }
+
+    message(gateMessage, "Invalid access code. Please check and try again.");
 }
 
-/* ---------- GENERATION PERMISSION ---------- */
+if (unlockBtn) unlockBtn.addEventListener("click", unlockAccess);
 
-function authorizeGeneration(kind) {
-  if (!currentAccess) {
-    return { allowed: false, message: "Please unlock access first." };
-  }
-
-  if (currentAccess.type === "admin" ||
-      currentAccess.type === "areeba") {
-    return { allowed: true, type: currentAccess.type };
-  }
-
-  if (currentAccess.type === "free") {
-    if (kind !== "image") {
-      return {
-        allowed: false,
-        message: "Free access is only for one image generation."
-      };
-    }
-
-    if (getFreeUsed()) {
-      return {
-        allowed: false,
-        message: "Your free image has already been used. Enter a token."
-      };
-    }
-
-    return { allowed: true, type: "free" };
-  }
-
-  if (currentAccess.type === "token") {
-    const used = getTokenUses(currentAccess.code);
-
-    if (used >= TOKEN_LIMIT) {
-      clearActiveToken();
-      currentAccess = null;
-      return {
-        allowed: false,
-        message: "This token is finished. Please enter another token."
-      };
-    }
-
-    return {
-      allowed: true,
-      type: "token",
-      code: currentAccess.code
-    };
-  }
-
-  return { allowed: false, message: "Access not available." };
+if (accessCode) {
+    accessCode.addEventListener("keydown", event => {
+        if (event.key === "Enter") unlockAccess();
+    });
 }
 
-/* Only call this after a generation has succeeded. */
+const changeAccessBtn = $("changeAccessBtn");
+if (changeAccessBtn) {
+    changeAccessBtn.addEventListener("click", showGate);
+}
 
-function commitGeneration(permission) {
-  if (!permission || !permission.allowed) return;
+/* ---------------- GENERATION COUNT ---------------- */
 
-  if (permission.type === "admin" ||
-      permission.type === "areeba") {
-    return;
-  }
+function hasAccess() {
+    if (currentAccess === "admin" || currentAccess === "areeba") return true;
 
-  if (permission.type === "free") {
-    setFreeUsed();
-    currentAccess = null;
-    updateAccessDisplay();
-    return;
-  }
+    if (currentAccess === "free") {
+        if (currentMode !== "image") {
+            message(generationMessage, "The free generation is for images only.");
+            return false;
+        }
+        if (freeUsed) {
+            message(generationMessage, "Your free image has already been used.");
+            return false;
+        }
+        return true;
+    }
 
-  if (permission.type === "token") {
-    updateTokenUses(permission.code, 1);
+    if (currentAccess === "token" && tokenRemaining > 0) return true;
 
-    if (getTokenUses(permission.code) >= TOKEN_LIMIT) {
-      clearActiveToken();
-      currentAccess = null;
-      if (gateMessage) {
-        gateMessage.textContent =
-          "Token finished. Enter another token for more generations.";
-      }
+    message(generationMessage, "No generations available. Enter a token to continue.");
+    return false;
+}
+
+function commitGeneration() {
+    if (currentAccess === "free") {
+        freeUsed = true;
+        writeStorage("ds_free_used", true);
+        currentAccess = null;
+    } else if (currentAccess === "token") {
+        tokenRemaining--;
+        if (tokenRemaining <= 0) currentAccess = null;
     }
 
     updateAccessDisplay();
-  }
 }
 
-/* ---------- ENGINE LOG ---------- */
+/* ---------------- MODE SWITCHING ---------------- */
 
-function logEngine(message) {
-  if (!engineLog) return;
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(item => {
+            item.classList.remove("active");
+        });
 
-  const time = new Date().toLocaleTimeString();
-  const line = "[" + time + "] " + message;
+        tab.classList.add("active");
+        currentMode = tab.dataset.kind || "image";
 
-  engineLog.textContent +=
-    (engineLog.textContent ? "\n" : "") + line;
+        if (mediaFile) {
+            mediaFile.value = "";
+            mediaFile.accept = currentMode === "video"
+                ? "video/*"
+                : "image/*";
+        }
 
-  engineLog.scrollTop = engineLog.scrollHeight;
+        const types = $("fileTypes");
+        if (types) {
+            types.textContent = currentMode === "video"
+                ? "Choose a video file"
+                : "Choose an image file";
+        }
+
+        if (mediaFile) mediaFile.dispatchEvent(new Event("change"));
+        updateAccessDisplay();
+        message(generationMessage, currentMode === "video"
+            ? "Video mode selected."
+            : "Image mode selected.");
+    });
+});
+
+/* ---------------- FILE SELECTION ---------------- */
+
+if (mediaFile) {
+    mediaFile.addEventListener("change", () => {
+        const file = mediaFile.files?.[0];
+        const info = $("fileInfo");
+
+        if (!file) {
+            if (info) info.textContent = "No file selected";
+            return;
+        }
+
+        const correctType = currentMode === "video"
+            ? file.type.startsWith("video/")
+            : file.type.startsWith("image/");
+
+        if (!correctType) {
+            mediaFile.value = "";
+            message(generationMessage, "Please choose a valid " + currentMode + " file.");
+            return;
+        }
+
+        if (info) {
+            info.textContent = file.name + " • " +
+                (file.size / (1024 * 1024)).toFixed(2) + " MB";
+        }
+
+        currentImage = null;
+        log("File selected: " + file.name);
+    });
 }
 
-function setEngineStatus(message, progress) {
-  if (engineStatus) engineStatus.textContent = message;
-
-  if (engineProgress && Number.isFinite(progress)) {
-    engineProgress.value = Math.max(0, Math.min(100, progress));
-  }
-}
-
-/* ---------- KAKASHI SHOWCASE ---------- */
-
-const KAKASHI_ART = [
-"                 /\\       /\\",
-"              __/  \\_____/  \\__",
-"            /                   \\",
-"          /   SILVER SPIKY HAIR   \\",
-"         /_________________________\\",
-"         |       KONOHA             |",
-"         |        LEAF              |",
-"         |_________________________|",
-"          \\    ◉             ◉    /",
-"           \\    BLUE     RED     /",
-"            |      EYES          |",
-"            |  _______________   |",
-"            | /               \\  |",
-"            | |   FACE MASK    |  |",
-"            | |_______________|  |",
-"             \\                 /",
-"              \\_______________/",
-"                 /  | |  \\",
-"                /___| |___\\"
-];
-
-function drawKakashi() {
-  if (!kakashiPortrait) return;
-
-  const colors = [
-    "#d1d5db", "#c4b5fd", "#9ca3af",
-    "#22d3ee", "#ef4444", "#e5e7eb"
-  ];
-
-  kakashiPortrait.innerHTML = "";
-
-  KAKASHI_ART.forEach((line, index) => {
-    const span = document.createElement("span");
-
-    span.textContent = line + "\n";
-    span.style.color = colors[index % colors.length];
-
-    if (index === 8 || index === 9) {
-      span.style.textShadow = "0 0 8px #ef4444";
-    }
-
-    kakashiPortrait.appendChild(span);
-  });
-
-  kakashiPortrait.style.display = "block";
-
-  if (asciiOutput) asciiOutput.style.display = "none";
-  if (placeholder) placeholder.style.display = "none";
-}
-
-/* ---------- DISPLAY HELPERS ---------- */
-
-function showAscii(rows) {
-  if (!asciiOutput) return;
-
-  asciiOutput.textContent = rows.join("\n");
-  asciiOutput.style.display = "block";
-
-  if (kakashiPortrait) kakashiPortrait.style.display = "none";
-  if (placeholder) placeholder.style.display = "none";
-
-  currentRows = rows;
-}
-
-function showPlaceholder() {
-  if (asciiOutput) {
-    asciiOutput.style.display = "none";
-    asciiOutput.textContent = "";
-  }
-
-  if (kakashiPortrait) kakashiPortrait.style.display = "block";
-  if (placeholder) placeholder.style.display = "none";
-}
-
-function setOutputMessage(message) {
-  if (outputStatus) outputStatus.textContent = message;
-  if (accessType && currentAccess) {
-    accessType.textContent = currentAccess.type.toUpperCase();
-  }
-}
-
-/* ---------- IMAGE TO ASCII ---------- */
+/* ---------------- ASCII ENGINE ---------------- */
 
 const ASCII_CHARS = "@%#*+=-:. ";
 
-function imageToRows(image, maxWidth = 150) {
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-
-  const ratio = image.height / image.width;
-  const width = Math.min(maxWidth, image.width);
-  const height = Math.max(1, Math.floor(width * ratio * 0.48));
-
-  canvas.width = width;
-  canvas.height = height;
-
-  context.drawImage(image, 0, 0, width, height);
-
-  const pixels = context.getImageData(0, 0, width, height).data;
-  const rows = [];
-
-  for (let y = 0; y < height; y++) {
-    let row = "";
-
-    for (let x = 0; x < width; x++) {
-      const index = (y * width + x) * 4;
-
-      const red = pixels[index];
-      const green = pixels[index + 1];
-      const blue = pixels[index + 2];
-
-      const brightness =
-        0.299 * red + 0.587 * green + 0.114 * blue;
-
-      const charIndex = Math.floor(
-        (brightness / 255) * (ASCII_CHARS.length - 1)
-      );
-
-      row += ASCII_CHARS[charIndex];
-    }
-
-    rows.push(row);
-  }
-
-  return rows;
+function getSettings() {
+    return {
+        width: Number($("detailSelect")?.value || 140),
+        contrast: Number($("contrastRange")?.value || 100),
+        brightness: Number($("brightnessRange")?.value || 100)
+    };
 }
 
-/* ---------- IMAGE LOADING ---------- */
+function convertPixels(ctx, width, height) {
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    const settings = getSettings();
+    const chars = [];
 
-function loadImageFile(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const image = new Image();
+    const contrast = settings.contrast / 100;
+    const brightness = settings.brightness / 100;
 
-    image.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(image);
+    for (let y = 0; y < height; y++) {
+        let line = "";
+
+        for (let x = 0; x < width; x++) {
+            const index = (y * width + x) * 4;
+
+            const r = pixels[index];
+            const g = pixels[index + 1];
+            const b = pixels[index + 2];
+
+            let grey = 0.299 * r + 0.587 * g + 0.114 * b;
+            grey = ((grey - 128) * contrast + 128) * brightness;
+            grey = Math.max(0, Math.min(255, grey));
+
+            const charIndex = Math.floor(
+                (grey / 255) * (ASCII_CHARS.length - 1)
+            );
+
+            line += ASCII_CHARS[charIndex];
+        }
+
+        chars.push(line);
+    }
+
+    return chars.join("\n");
+}
+
+function createAsciiCanvas(image) {
+    const settings = getSettings();
+    const width = settings.width;
+
+    const height = Math.max(1, Math.round(width * 10 / 16));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    const sourceRatio = image.width / image.height;
+    const targetRatio = 16 / 10;
+
+    let sx = 0, sy = 0;
+    let sw = image.width, sh = image.height;
+
+    if (sourceRatio > targetRatio) {
+        sw = image.height * targetRatio;
+        sx = (image.width - sw) / 2;
+    } else {
+        sh = image.width / targetRatio;
+        sy = (image.height - sh) / 2;
+    }
+
+    ctx.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
+
+    return {
+        text: convertPixels(ctx, width, height),
+        canvas
     };
+}
 
-    image.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Could not load this image."));
-    };
+function displayOutput(text) {
+    outputText = text;
 
-    image.src = url;
-  });
+    if (asciiOutput) {
+        asciiOutput.textContent = text;
+        asciiOutput.style.display = "block";
+    }
+
+    if (placeholder) placeholder.style.display = "none";
+
+    if (stage) stage.classList.add("has-output");
+
+    const outputStatus = $("outputStatus");
+    if (outputStatus) outputStatus.textContent = "Output ready";
+
+    log("ASCII image rendered successfully.");
+}
+
+/* ---------------- IMAGE GENERATION ---------------- */
+
+function loadImage(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(image);
+        };
+
+        image.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("Could not read this image."));
+        };
+
+        image.src = url;
+    });
 }
 
 async function generateImage(file) {
-  const permission = authorizeGeneration("image");
+    const image = await loadImage(file);
+    const result = createAsciiCanvas(image);
 
-  if (!permission.allowed) {
-    setOutputMessage(permission.message);
-    logEngine(permission.message);
-    return;
-  }
+    outputCanvas = result.canvas;
+    displayOutput(result.text);
 
-  if (isProcessing) return;
-
-  isProcessing = true;
-  if (convertBtn) convertBtn.disabled = true;
-
-  try {
-    setEngineStatus("Loading image...", 10);
-    logEngine("IMAGE PROCESSING STARTED");
-
-    const image = await loadImageFile(file);
-    currentImage = image;
-
-    setEngineStatus("Analyzing image pixels...", 35);
-    logEngine("IMAGE LOADED");
-
-    await new Promise(resolve => setTimeout(resolve, 80));
-
-    const rows = imageToRows(image);
-
-    if (!rows.length || !rows.some(row => row.trim())) {
-      throw new Error("Could not create ASCII output.");
-    }
-
-    setEngineStatus("Rendering ASCII artwork...", 75);
-    logEngine("PIXEL CONVERSION COMPLETE");
-
-    showAscii(rows);
-
-    setEngineStatus("Generation complete", 100);
-    setOutputMessage("Image generation successful.");
-
-    commitGeneration(permission);
-
-    logEngine("IMAGE GENERATION SUCCESSFUL");
-  } catch (error) {
-    setOutputMessage(error.message || "Image generation failed.");
-    logEngine("ERROR: " + error.message);
-  } finally {
-    isProcessing = false;
-    if (convertBtn) convertBtn.disabled = false;
-    updateAccessDisplay();
-  }
-                    }
-   
-/* ==========================================
-   DADUANA STUDIO
-   MAIN JAVASCRIPT — PART 2 OF 2
-========================================== */
-
-/* ---------- FREE FIRST GENERATION ---------- */
-
-if (unlockBtn) {
-  unlockBtn.addEventListener("click", function (event) {
-    if (accessCode && !accessCode.value.trim()) {
-      event.preventDefault();
-
-      if (getFreeUsed()) {
-        showGateMessage(
-          "Your free image has been used. Enter a token to continue.",
-          true
-        );
-        return;
-      }
-
-      currentAccess = { type: "free" };
-      openStudio();
-      logEngine("FREE IMAGE ACCESS ACTIVATED");
-      return;
-    }
-
-    unlockAccess();
-  });
+    return true;
 }
 
-if (accessCode) {
-  accessCode.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      unlockBtn?.click();
-    }
-  });
-}
+/* ---------------- GENERATION BUTTON ---------------- */
 
-/* ---------- FILE TYPE TABS ---------- */
+if (convertBtn) {
+    convertBtn.addEventListener("click", async () => {
+        if (generationBusy) return;
 
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", function () {
-    document.querySelectorAll(".tab").forEach(item => {
-      item.classList.remove("active");
+        if (!hasAccess()) return;
+
+        const file = mediaFile?.files?.[0];
+
+        if (!file) {
+            message(generationMessage, "Please select a file first.");
+            return;
+        }
+
+        generationBusy = true;
+        convertBtn.disabled = true;
+        convertBtn.textContent = "PROCESSING...";
+
+        message(generationMessage, "Preparing your generation...");
+        log("Generation started.");
+
+        try {
+            if (currentMode === "image") {
+                await generateImage(file);
+                commitGeneration();
+                message(generationMessage, "Image generated successfully!");
+            } else {
+                await generateVideo(file);
+                commitGeneration();
+                message(generationMessage, "Video generated successfully!");
+            }
+        } catch (error) {
+            console.error(error);
+            message(generationMessage, error.message || "Generation failed.");
+            log("Generation failed.");
+        } finally {
+            generationBusy = false;
+            convertBtn.disabled = false;
+            convertBtn.textContent = "GENERATE";
+        }
     });
-
-    this.classList.add("active");
-
-    currentKind = this.dataset.kind === "video" ? "video" : "image";
-
-    if (mediaFile) {
-      mediaFile.value = "";
-
-      if (currentKind === "video") {
-        mediaFile.accept = "video/*";
-        if (fileTypes) {
-          fileTypes.textContent = "Supported: MP4, WebM and supported browser video formats.";
-        }
-      } else {
-        mediaFile.accept = "image/*";
-        if (fileTypes) {
-          fileTypes.textContent = "Supported: JPG, PNG, WEBP and other browser-supported images.";
-        }
-      }
-    }
-
-    currentFile = null;
-
-    if (fileInfo) {
-      fileInfo.textContent = "No file selected.";
-    }
-
-    if (convertBtn) {
-      convertBtn.disabled = true;
-    }
-
-    setOutputMessage(
-      currentKind === "video"
-        ? "Select a video to begin."
-        : "Select an image to begin."
-    );
-  });
-});
-
-/* ---------- FILE SELECTION ---------- */
-
-if (mediaFile) {
-  mediaFile.addEventListener("change", function () {
-    const file = this.files && this.files[0];
-
-    currentFile = file || null;
-
-    if (!file) {
-      if (fileInfo) fileInfo.textContent = "No file selected.";
-      if (convertBtn) convertBtn.disabled = true;
-      return;
-    }
-
-    const isVideo = file.type.startsWith("video/");
-    const isImage = file.type.startsWith("image/");
-
-    if (currentKind === "image" && !isImage) {
-      setOutputMessage("Please choose an image file.");
-      this.value = "";
-      currentFile = null;
-      return;
-    }
-
-    if (currentKind === "video" && !isVideo) {
-      setOutputMessage("Please choose a video file.");
-      this.value = "";
-      currentFile = null;
-      return;
-    }
-
-    if (fileInfo) {
-      fileInfo.textContent =
-        file.name + " • " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
-    }
-
-    if (convertBtn) {
-      convertBtn.disabled = false;
-    }
-
-    setOutputMessage("File ready. Press Generate.");
-    logEngine("FILE SELECTED: " + file.name);
-  });
 }
 
-/* ---------- VIDEO HELPERS ---------- */
+/* =====================================================
+   PART 2 CONTINUES HERE
+===================================================== */
+   
+/* =====================================================
+   DADUANA STUDIO — SCRIPT.JS
+   PART 2 OF 2
+===================================================== */
+
+/* ---------------- VIDEO HELPERS ---------------- */
 
 function waitForVideo(video) {
-  return new Promise((resolve, reject) => {
-    if (video.readyState >= 2) {
-      resolve();
-      return;
-    }
+    return new Promise((resolve, reject) => {
+        let timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error("Video loading timed out. Try a shorter video."));
+        }, 20000);
 
-    const loaded = () => {
-      cleanup();
-      resolve();
-    };
+        function cleanup() {
+            clearTimeout(timeout);
+            video.removeEventListener("loadeddata", ready);
+            video.removeEventListener("error", failed);
+        }
 
-    const failed = () => {
-      cleanup();
-      reject(new Error("Video could not be loaded."));
-    };
+        function ready() {
+            cleanup();
+            resolve();
+        }
 
-    const cleanup = () => {
-      video.removeEventListener("loadeddata", loaded);
-      video.removeEventListener("error", failed);
-    };
+        function failed() {
+            cleanup();
+            reject(new Error("This video could not be opened."));
+        }
 
-    video.addEventListener("loadeddata", loaded, { once: true });
-    video.addEventListener("error", failed, { once: true });
-  });
+        video.addEventListener("loadeddata", ready, { once: true });
+        video.addEventListener("error", failed, { once: true });
+
+        if (video.readyState >= 2) {
+            cleanup();
+            resolve();
+        }
+    });
 }
 
 function seekVideo(video, time) {
-  return new Promise(resolve => {
-    const target = Math.max(
-      0,
-      Math.min(time, Math.max(0, video.duration - 0.05))
-    );
+    return new Promise((resolve, reject) => {
+        if (Math.abs(video.currentTime - time) < 0.03) {
+            resolve();
+            return;
+        }
 
-    if (Math.abs(video.currentTime - target) < 0.02) {
-      resolve();
-      return;
-    }
+        let timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error("Video frame processing timed out."));
+        }, 8000);
 
-    const done = () => {
-      video.removeEventListener("seeked", done);
-      resolve();
-    };
+        function cleanup() {
+            clearTimeout(timeout);
+            video.removeEventListener("seeked", done);
+            video.removeEventListener("error", failed);
+        }
 
-    video.addEventListener("seeked", done, { once: true });
-    video.currentTime = target;
-  });
+        function done() {
+            cleanup();
+            resolve();
+        }
+
+        function failed() {
+            cleanup();
+            reject(new Error("Unable to process a video frame."));
+        }
+
+        video.addEventListener("seeked", done, { once: true });
+        video.addEventListener("error", failed, { once: true });
+
+        video.currentTime = time;
+    });
 }
 
-function videoFrameToRows(video) {
-  return imageToRows(video, 105);
-}
-
-function drawRowsOnCanvas(context, rows, width, height) {
-  context.fillStyle = "#05030a";
-  context.fillRect(0, 0, width, height);
-
-  const fontSize = Math.max(5, Math.floor(width / 125));
-  const lineHeight = fontSize * 1.15;
-
-  context.font = fontSize + "px monospace";
-  context.textBaseline = "top";
-  context.fillStyle = "#e9d5ff";
-
-  const totalHeight = rows.length * lineHeight;
-  const startY = Math.max(0, (height - totalHeight) / 2);
-
-  rows.forEach((line, index) => {
-    context.fillText(line, 8, startY + index * lineHeight);
-  });
-}
-
-/* ---------- VIDEO GENERATION ---------- */
+/* ---------------- VIDEO GENERATION ---------------- */
 
 async function generateVideo(file) {
-  const permission = authorizeGeneration("video");
+    if (!sourceVideo) {
+        throw new Error("Video engine is unavailable.");
+    }
 
-  if (!permission.allowed) {
-    setOutputMessage(permission.message);
-    logEngine(permission.message);
-    return;
-  }
+    stopAnimation();
 
-  if (isProcessing) return;
+    animationFrames = [];
+    currentFrame = 0;
 
-  if (!sourceVideo) {
-    setOutputMessage("Video engine is unavailable.");
-    return;
-  }
+    if (currentVideoURL) URL.revokeObjectURL(currentVideoURL);
+    currentVideoURL = URL.createObjectURL(file);
 
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-    setOutputMessage(
-      "Video recording is not supported by this browser. Try a recent Chrome version."
-    );
-    return;
-  }
-
-  isProcessing = true;
-  videoGenerationCommitted = false;
-
-  if (convertBtn) convertBtn.disabled = true;
-
-  const url = URL.createObjectURL(file);
-
-  try {
-    setEngineStatus("Loading video...", 5);
-    logEngine("VIDEO PROCESSING STARTED");
-
-    sourceVideo.src = url;
+    sourceVideo.src = currentVideoURL;
     sourceVideo.muted = true;
     sourceVideo.playsInline = true;
-    sourceVideo.preload = "auto";
+    sourceVideo.load();
 
     await waitForVideo(sourceVideo);
 
-    const duration = Math.min(sourceVideo.duration || 0, 20);
+    const duration = sourceVideo.duration;
 
-    if (!duration || !Number.isFinite(duration)) {
-      throw new Error("This video has no readable duration.");
+    if (!Number.isFinite(duration) || duration <= 0) {
+        throw new Error("Video duration could not be detected.");
     }
+
+    const frameCount = Math.min(60, Math.max(2, Math.ceil(duration * 3)));
+    const settings = getSettings();
+    const width = settings.width;
+    const height = Math.round(width * 10 / 16);
 
     const canvas = document.createElement("canvas");
-    canvas.width = 960;
-    canvas.height = 600;
+    canvas.width = width;
+    canvas.height = height;
 
-    const context = canvas.getContext("2d");
-
-    if (!context) {
-      throw new Error("Could not create the video rendering surface.");
-    }
-
-    const stream = canvas.captureStream(8);
-    const mimeTypes = [
-      "video/webm;codecs=vp9",
-      "video/webm;codecs=vp8",
-      "video/webm"
-    ];
-
-    const mimeType = mimeTypes.find(type =>
-      MediaRecorder.isTypeSupported(type)
-    );
-
-    videoRecorder = mimeType
-      ? new MediaRecorder(stream, { mimeType })
-      : new MediaRecorder(stream);
-
-    recordedChunks = [];
-
-    videoRecorder.ondataavailable = event => {
-      if (event.data && event.data.size > 0) {
-        recordedChunks.push(event.data);
-      }
-    };
-
-    const recorderFinished = new Promise(resolve => {
-      videoRecorder.onstop = resolve;
+    const ctx = canvas.getContext("2d", {
+        willReadFrequently: true
     });
 
-    videoRecorder.start();
+    log("Reading video frames...");
 
-    const frameStep = 0.25;
-    const totalFrames = Math.max(1, Math.ceil(duration / frameStep));
+    for (let i = 0; i < frameCount; i++) {
+        const time = Math.min(
+            duration - 0.05,
+            (duration * i) / frameCount
+        );
 
-    for (let i = 0; i < totalFrames; i++) {
-      if (videoRecorder.state !== "recording") break;
+        await seekVideo(sourceVideo, Math.max(0, time));
 
-      const time = Math.min(i * frameStep, duration - 0.01);
+        const ratio = sourceVideo.videoWidth / sourceVideo.videoHeight;
+        const targetRatio = 16 / 10;
 
-      await seekVideo(sourceVideo, time);
+        let sx = 0;
+        let sy = 0;
+        let sw = sourceVideo.videoWidth;
+        let sh = sourceVideo.videoHeight;
 
-      const rows = videoFrameToRows(sourceVideo);
+        if (ratio > targetRatio) {
+            sw = sourceVideo.videoHeight * targetRatio;
+            sx = (sourceVideo.videoWidth - sw) / 2;
+        } else {
+            sh = sourceVideo.videoWidth / targetRatio;
+            sy = (sourceVideo.videoHeight - sh) / 2;
+        }
 
-      if (!rows.length) {
-        throw new Error("Could not process a video frame.");
-      }
+        ctx.drawImage(
+            sourceVideo,
+            sx, sy, sw, sh,
+            0, 0, width, height
+        );
 
-      currentRows = rows;
-      showAscii(rows);
-      drawRowsOnCanvas(context, rows, canvas.width, canvas.height);
+        animationFrames.push(convertPixels(ctx, width, height));
 
-      if (!videoGenerationCommitted) {
-        commitGeneration(permission);
-        videoGenerationCommitted = true;
-      }
-
-      const progress = Math.round(((i + 1) / totalFrames) * 90) + 5;
-
-      setEngineStatus(
-        "Converting video frame " + (i + 1) + " of " + totalFrames,
-        progress
-      );
-
-      logEngine("FRAME " + (i + 1) + " PROCESSED");
-
-      await new Promise(resolve => setTimeout(resolve, 120));
+        if (i % 5 === 0) {
+            log("Processed frame " + (i + 1) + " of " + frameCount);
+        }
     }
 
-    if (videoRecorder.state === "recording") {
-      videoRecorder.stop();
+    if (!animationFrames.length) {
+        throw new Error("No video frames were generated.");
     }
 
-    await recorderFinished;
+    outputCanvas = canvas;
+    currentFrame = 0;
 
-    if (!recordedChunks.length) {
-      throw new Error("Video export did not produce a recording.");
+    displayOutput(animationFrames[0]);
+    updateVideoProgress();
+
+    const playBtn = $("playBtn");
+    if (playBtn) playBtn.disabled = false;
+
+    log("Video ASCII animation is ready.");
+}
+
+/* ---------------- VIDEO PLAYBACK ---------------- */
+
+function stopAnimation() {
+    if (animationTimer) {
+        clearInterval(animationTimer);
+        animationTimer = null;
     }
 
-    videoStream = new Blob(recordedChunks, {
-      type: videoRecorder.mimeType || "video/webm"
-    });
+    animationPlaying = false;
 
-    setEngineStatus("Video conversion complete", 100);
-    setOutputMessage("Video ASCII conversion successful.");
-    logEngine("VIDEO GENERATION COMPLETE");
+    const playBtn = $("playBtn");
+    if (playBtn) playBtn.textContent = "PLAY";
+}
 
-  } catch (error) {
-    if (videoRecorder && videoRecorder.state === "recording") {
-      videoRecorder.stop();
+function updateVideoProgress() {
+    const progress = $("progress");
+    const timeLabel = $("timeLabel");
+
+    if (progress && animationFrames.length) {
+        progress.max = animationFrames.length - 1;
+        progress.value = currentFrame;
     }
 
-    setOutputMessage(error.message || "Video generation failed.");
-    logEngine("VIDEO ERROR: " + error.message);
+    if (timeLabel && animationFrames.length) {
+        const seconds = currentFrame / 3;
+        const total = animationFrames.length / 3;
 
-  } finally {
-    isProcessing = false;
-
-    if (convertBtn) convertBtn.disabled = false;
-
-    sourceVideo.pause();
-    URL.revokeObjectURL(url);
-
-    updateAccessDisplay();
-  }
+        timeLabel.textContent =
+            seconds.toFixed(1) + "s / " + total.toFixed(1) + "s";
+    }
 }
 
-/* ---------- GENERATE BUTTON ---------- */
-
-if (convertBtn) {
-  convertBtn.addEventListener("click", function () {
-    if (!currentFile) {
-      setOutputMessage("Please select a file first.");
-      return;
+function playAnimation() {
+    if (!animationFrames.length) {
+        message(generationMessage, "Generate a video first.");
+        return;
     }
 
-    if (currentKind === "image") {
-      generateImage(currentFile);
-    } else {
-      generateVideo(currentFile);
-    }
-  });
-}
-
-/* ---------- TXT EXPORT ---------- */
-
-function downloadFile(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-function exportText() {
-  if (!currentRows.length) {
-    setOutputMessage("Generate something before exporting.");
-    return;
-  }
-
-  const text = currentRows.join("\n");
-
-  downloadFile(
-    new Blob([text], { type: "text/plain;charset=utf-8" }),
-    "Daduana-Studio-ASCII.txt"
-  );
-
-  logEngine("TXT EXPORT COMPLETE");
-}
-
-if ($("saveTxtBtn")) {
-  $("saveTxtBtn").addEventListener("click", exportText);
-}
-
-/* ---------- PNG EXPORT ---------- */
-
-function exportPNG() {
-  if (!currentRows.length) {
-    setOutputMessage("Generate something before exporting.");
-    return;
-  }
-
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d");
-
-  const fontSize = 10;
-  const lineHeight = 12;
-  const charWidth = 6;
-
-  const longest = Math.max(
-    ...currentRows.map(row => row.length),
-    1
-  );
-
-  canvas.width = Math.min(3000, longest * charWidth + 30);
-  canvas.height = Math.min(5000, currentRows.length * lineHeight + 30);
-
-  context.fillStyle = "#05030a";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-
-  context.font = fontSize + "px monospace";
-  context.textBaseline = "top";
-  context.fillStyle = "#e9d5ff";
-
-  currentRows.forEach((row, index) => {
-    context.fillText(row, 15, 15 + index * lineHeight);
-  });
-
-  canvas.toBlob(blob => {
-    if (!blob) {
-      setOutputMessage("PNG export failed.");
-      return;
+    if (animationPlaying) {
+        stopAnimation();
+        return;
     }
 
-    downloadFile(blob, "Daduana-Studio-ASCII.png");
-    logEngine("PNG EXPORT COMPLETE");
-  }, "image/png");
+    animationPlaying = true;
+
+    const playBtn = $("playBtn");
+    if (playBtn) playBtn.textContent = "PAUSE";
+
+    animationTimer = setInterval(() => {
+        currentFrame++;
+
+        if (currentFrame >= animationFrames.length) {
+            currentFrame = 0;
+        }
+
+        displayOutput(animationFrames[currentFrame]);
+        updateVideoProgress();
+    }, 1000 / 3);
 }
-
-if ($("savePngBtn")) {
-  $("savePngBtn").addEventListener("click", exportPNG);
-}
-
-if ($("exportImageBtn")) {
-  $("exportImageBtn").addEventListener("click", exportPNG);
-}
-
-/* ---------- VIDEO EXPORT ---------- */
-
-function exportVideo() {
-  if (!videoStream) {
-    setOutputMessage("Convert a video first.");
-    return;
-  }
-
-  downloadFile(videoStream, "Daduana-Studio-ASCII.webm");
-  logEngine("VIDEO FILE EXPORTED");
-}
-
-if ($("saveVideoBtn")) {
-  $("saveVideoBtn").addEventListener("click", exportVideo);
-}
-
-if ($("exportVideoBtn")) {
-  $("exportVideoBtn").addEventListener("click", exportVideo);
-}
-
-/* ---------- CLEAR OUTPUT ---------- */
-
-function clearOutput() {
-  currentRows = [];
-  currentImage = null;
-  videoStream = null;
-
-  if (asciiOutput) {
-    asciiOutput.textContent = "";
-    asciiOutput.style.display = "none";
-  }
-
-  if (kakashiPortrait) {
-    kakashiPortrait.style.display = "block";
-  }
-
-  if (placeholder) {
-    placeholder.style.display = "none";
-  }
-
-  if (mediaFile) mediaFile.value = "";
-  currentFile = null;
-
-  if (fileInfo) fileInfo.textContent = "No file selected.";
-  if (convertBtn) convertBtn.disabled = true;
-
-  setEngineStatus("Engine ready", 0);
-  setOutputMessage("Workspace cleared.");
-  logEngine("WORKSPACE CLEARED");
-}
-
-if ($("clearBtn")) {
-  $("clearBtn").addEventListener("click", clearOutput);
-}
-
-/* ---------- FULLSCREEN ---------- */
-
-if ($("fullscreenBtn")) {
-  $("fullscreenBtn").addEventListener("click", async function () {
-    const target = stage || document.documentElement;
-
-    try {
-      if (!document.fullscreenElement) {
-        await target.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (error) {
-      setOutputMessage("Fullscreen is not available.");
-    }
-  });
-}
-
-/* ---------- PLAYBACK CONTROLS ---------- */
 
 if ($("playBtn")) {
-  $("playBtn").addEventListener("click", function () {
-    if (!sourceVideo || !sourceVideo.src) {
-      setOutputMessage("Select and convert a video first.");
-      return;
-    }
-
-    if (sourceVideo.paused) {
-      sourceVideo.play().catch(() => {
-        setOutputMessage("Video playback could not start.");
-      });
-
-      this.textContent = "Pause";
-    } else {
-      sourceVideo.pause();
-      this.textContent = "Play";
-    }
-  });
+    $("playBtn").addEventListener("click", playAnimation);
 }
 
 if ($("restartBtn")) {
-  $("restartBtn").addEventListener("click", function () {
-    if (!sourceVideo || !sourceVideo.src) return;
+    $("restartBtn").addEventListener("click", () => {
+        stopAnimation();
+        currentFrame = 0;
 
-    sourceVideo.currentTime = 0;
-    sourceVideo.play().catch(() => {});
-  });
+        if (animationFrames.length) {
+            displayOutput(animationFrames[0]);
+            updateVideoProgress();
+        }
+    });
 }
 
-if ($("progress") && sourceVideo) {
-  sourceVideo.addEventListener("timeupdate", function () {
-    if (!sourceVideo.duration) return;
+if ($("progress")) {
+    $("progress").addEventListener("input", event => {
+        if (!animationFrames.length) return;
 
-    $("progress").value =
-      (sourceVideo.currentTime / sourceVideo.duration) * 100;
+        stopAnimation();
 
-    if ($("timeLabel")) {
-      $("timeLabel").textContent =
-        sourceVideo.currentTime.toFixed(1) +
-        "s / " +
-        sourceVideo.duration.toFixed(1) +
-        "s";
+        currentFrame = Number(event.target.value);
+        displayOutput(animationFrames[currentFrame]);
+        updateVideoProgress();
+    });
+}
+
+/* ---------------- AUDIO CONTROL ---------------- */
+
+if ($("audioToggle")) {
+    $("audioToggle").addEventListener("click", () => {
+        if (!sourceVideo) return;
+
+        sourceVideo.muted = !sourceVideo.muted;
+
+        $("audioToggle").textContent =
+            sourceVideo.muted ? "AUDIO OFF" : "AUDIO ON";
+    });
+}
+
+/* ---------------- OUTPUT CANVAS ---------------- */
+
+function textToCanvas(text) {
+    const lines = text.split("\n");
+    const width = lines[0]?.length || 1;
+    const height = lines.length;
+
+    const canvas = document.createElement("canvas");
+
+    const fontSize = 8;
+    canvas.width = width * fontSize;
+    canvas.height = height * fontSize;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#080511";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = fontSize + "px monospace";
+    ctx.textBaseline = "top";
+
+    lines.forEach((line, index) => {
+        ctx.fillText(line, 0, index * fontSize);
+    });
+
+    return canvas;
+}
+
+/* ---------------- DOWNLOAD HELPERS ---------------- */
+
+function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function exportText() {
+    if (!outputText) {
+        message(generationMessage, "There is no output to save.");
+        return;
     }
-  });
 
-  $("progress").addEventListener("input", function () {
-    if (!sourceVideo.duration) return;
-
-    sourceVideo.currentTime =
-      (Number(this.value) / 100) * sourceVideo.duration;
-  });
+    downloadBlob(
+        new Blob([outputText], { type: "text/plain;charset=utf-8" }),
+        "daduana-studio-ascii.txt"
+    );
 }
 
-if ($("audioToggle") && sourceVideo) {
-  $("audioToggle").addEventListener("click", function () {
-    sourceVideo.muted = !sourceVideo.muted;
-    this.textContent = sourceVideo.muted ? "Audio Off" : "Audio On";
-  });
+function exportImage() {
+    const text = animationFrames.length
+        ? animationFrames[currentFrame]
+        : outputText;
+
+    if (!text) {
+        message(generationMessage, "Generate something first.");
+        return;
+    }
+
+    const canvas = textToCanvas(text);
+
+    canvas.toBlob(blob => {
+        if (blob) downloadBlob(blob, "daduana-studio.png");
+    }, "image/png");
 }
 
-/* ---------- AREEBA WELCOME ---------- */
+function exportVideo() {
+    if (!animationFrames.length) {
+        message(generationMessage, "Generate a video first.");
+        return;
+    }
+
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+        message(generationMessage, "Video export is not supported by this browser. Try Chrome.");
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+    const width = animationFrames[0].split("\n")[0].length;
+    const height = animationFrames[0].split("\n").length;
+
+    canvas.width = width * 8;
+    canvas.height = height * 8;
+
+    const ctx = canvas.getContext("2d");
+    const stream = canvas.captureStream(3);
+
+    let recorder;
+
+    try {
+        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+            ? "video/webm;codecs=vp9"
+            : "video/webm";
+
+        recorder = new MediaRecorder(stream, { mimeType: mime });
+    } catch {
+        message(generationMessage, "Your browser cannot create this video format.");
+        stream.getTracks().forEach(track => track.stop());
+        return;
+    }
+
+    const chunks = [];
+
+    recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+    };
+
+    recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        downloadBlob(blob, "daduana-studio-animation.webm");
+        stream.getTracks().forEach(track => track.stop());
+        message(generationMessage, "Video export completed.");
+    };
+
+    recorder.start();
+
+    let index = 0;
+
+    const drawFrame = () => {
+        const lines = animationFrames[index].split("\n");
+
+        ctx.fillStyle = "#080511";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "8px monospace";
+        ctx.textBaseline = "top";
+
+        lines.forEach((line, row) => {
+            ctx.fillText(line, 0, row * 8);
+        });
+
+        index++;
+
+        if (index >= animationFrames.length) {
+            clearInterval(timer);
+            recorder.stop();
+        }
+    };
+
+    drawFrame();
+
+    const timer = setInterval(drawFrame, 1000 / 3);
+    message(generationMessage, "Creating downloadable ASCII video...");
+}
+
+/* ---------------- EXPORT BUTTONS ---------------- */
+
+[
+    ["saveTxtBtn", exportText],
+    ["savePngBtn", exportImage],
+    ["exportImageBtn", exportImage],
+    ["saveVideoBtn", exportVideo],
+    ["exportVideoBtn", exportVideo]
+].forEach(([id, callback]) => {
+    const button = $(id);
+    if (button) button.addEventListener("click", callback);
+});
+
+/* ---------------- CLEAR OUTPUT ---------------- */
+
+if ($("clearBtn")) {
+    $("clearBtn").addEventListener("click", () => {
+        stopAnimation();
+
+        animationFrames = [];
+        outputText = "";
+        outputCanvas = null;
+        currentFrame = 0;
+
+        if (asciiOutput) {
+            asciiOutput.textContent = "";
+            asciiOutput.style.display = "none";
+        }
+
+        if (placeholder) placeholder.style.display = "flex";
+
+        if (stage) stage.classList.remove("has-output");
+
+        if ($("outputStatus")) {
+            $("outputStatus").textContent = "Waiting for output";
+        }
+
+        message(generationMessage, "Output cleared.");
+        log("Workspace cleared.");
+    });
+}
+
+/* ---------------- FULLSCREEN ---------------- */
+
+if ($("fullscreenBtn")) {
+    $("fullscreenBtn").addEventListener("click", async () => {
+        try {
+            if (!document.fullscreenElement) {
+                await stage?.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
+        } catch {
+            message(generationMessage, "Fullscreen is not available.");
+        }
+    });
+}
+
+/* ---------------- KAKASHI SHOWCASE ---------------- */
+
+const kakashi = $("kakashiPortrait");
+
+if (kakashi) {
+    kakashi.innerHTML = `
+<pre class="kakashi-art">
+<span style="color:#dce7f5">             /\\  /\\</span>
+<span style="color:#dce7f5">          ///  ////  \\\\</span>
+<span style="color:#b8c9e0">        ////  //////  \\\\\\</span>
+<span style="color:#e6edf7">       /  /  /  /  /  /  \\</span>
+<span style="color:#b8c9e0">      /  /  /  /  /  /  /  \\</span>
+<span style="color:#dce7f5">     |  /   _________   \\  |</span>
+<span style="color:#dce7f5">     |     /         \\     |</span>
+<span style="color:#8bb9ed">     |    |  ◉   ◉   |    |</span>
+<span style="color:#dce7f5">     |    |     ^     |    |</span>
+<span style="color:#dce7f5">     |    |  -------  |    |</span>
+<span style="color:#9fb1c9">     |    |  ///////  |    |</span>
+<span style="color:#9fb1c9">     |    |  ///////  |    |</span>
+<span style="color:#dce7f5">      \\   \\_________/   /</span>
+<span style="color:#b8c9e0">       \\_____________/</span>
+<span style="color:#7295c5">          /  /   \\  \\</span>
+<span style="color:#7295c5">         /__/     \\__\\</span>
+<span style="color:#dce7f5">       KAKASHI HATAKE</span>
+</pre>
+`;
+}
+
+/* ---------------- ADMIN COLOR CONTROLS ---------------- */
+
+const adminAccent = $("adminAccent");
+
+if (adminAccent) {
+    adminAccent.addEventListener("input", event => {
+        document.documentElement.style.setProperty(
+            "--purple",
+            event.target.value
+        );
+    });
+}
+
+if ($("resetAccentBtn")) {
+    $("resetAccentBtn").addEventListener("click", () => {
+        document.documentElement.style.setProperty("--purple", "#9b5cff");
+        if (adminAccent) adminAccent.value = "#9b5cff";
+    });
+}
+
+/* ---------------- TOKEN SHOP ---------------- */
+
+const shop = $("tokenShop");
+
+if (shop) {
+    shop.querySelectorAll("a").forEach(link => {
+        if (link.href.includes("wa.me")) return;
+
+        link.href = "https://wa.me/" + WHATSAPP_NUMBER +
+            "?text=" + encodeURIComponent(
+                "Hello, I want to purchase a Daduana Studio token."
+            );
+
+        link.target = "_blank";
+        link.rel = "noopener";
+    });
+}
+
+/* ---------------- AREEBA WELCOME ---------------- */
 
 function showAreebaWelcome() {
-  const overlay = $("areebaWelcome");
+    const welcome = $("areebaWelcome");
 
-  if (!overlay) return;
+    if (!welcome) return;
 
-  overlay.style.display = "flex";
-  overlay.classList.add("show");
+    welcome.classList.add("show");
 
-  startFireworks();
+    startFireworks();
 
-  logEngine("SPECIAL AREEBA WELCOME ACTIVATED");
+    const close = $("closeAreebaWelcome");
+
+    if (close) {
+        close.onclick = () => {
+            welcome.classList.remove("show");
+            stopFireworks();
+        };
+    }
 }
 
-if ($("closeAreebaWelcome")) {
-  $("closeAreebaWelcome").addEventListener("click", function () {
-    const overlay = $("areebaWelcome");
+let fireworksAnimation = null;
 
-    if (overlay) {
-      overlay.style.display = "none";
-      overlay.classList.remove("show");
+function startFireworks() {
+    const canvas = $("fxCanvas");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    resize();
+
+    window.addEventListener("resize", resize);
+
+    function burst() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * 0.55;
+        const colors = ["#ff4fc8", "#9b5cff", "#5be7ff", "#ffd166"];
+
+        for (let i = 0; i < 35; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1 + Math.random() * 4;
+
+            particles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life: 50 + Math.random() * 30,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (Math.random() < 0.07) burst();
+
+        particles = particles.filter(p => p.life > 0);
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.025;
+            p.life--;
+
+            ctx.globalAlpha = Math.max(0, p.life / 70);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        ctx.globalAlpha = 1;
+
+        fireworksAnimation = requestAnimationFrame(animate);
     }
 
     stopFireworks();
-  });
-}
-
-/* ---------- FIREWORKS ---------- */
-
-function startFireworks() {
-  if (!fxCanvas) return;
-
-  const context = fxCanvas.getContext("2d");
-  if (!context) return;
-
-  fxCanvas.width = window.innerWidth * devicePixelRatio;
-  fxCanvas.height = window.innerHeight * devicePixelRatio;
-
-  context.scale(devicePixelRatio, devicePixelRatio);
-
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-
-  fireworksParticles = [];
-
-  function burst(x, y) {
-    const colors = [
-      "#ec4899",
-      "#c084fc",
-      "#22d3ee",
-      "#facc15",
-      "#fb7185"
-    ];
-
-    for (let i = 0; i < 65; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 5;
-
-      fireworksParticles.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 1,
-        color: colors[
-          Math.floor(Math.random() * colors.length)
-        ],
-        size: 1 + Math.random() * 3
-      });
-    }
-  }
-
-  function frame() {
-    context.clearRect(0, 0, width, height);
-
-    if (Math.random() < 0.055) {
-      burst(
-        Math.random() * width,
-        Math.random() * height * 0.65
-      );
-    }
-
-    fireworksParticles.forEach(particle => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-      particle.vy += 0.035;
-      particle.life -= 0.009;
-
-      context.globalAlpha = Math.max(0, particle.life);
-      context.fillStyle = particle.color;
-      context.beginPath();
-
-      context.arc(
-        particle.x,
-        particle.y,
-        particle.size,
-        0,
-        Math.PI * 2
-      );
-
-      context.fill();
-    });
-
-    context.globalAlpha = 1;
-
-    fireworksParticles = fireworksParticles.filter(
-      particle => particle.life > 0
-    );
-
-    fireworksFrame = requestAnimationFrame(frame);
-  }
-
-  burst(width * 0.5, height * 0.35);
-  burst(width * 0.25, height * 0.45);
-  burst(width * 0.75, height * 0.45);
-
-  frame();
+    animate();
 }
 
 function stopFireworks() {
-  if (fireworksFrame) {
-    cancelAnimationFrame(fireworksFrame);
-    fireworksFrame = null;
-  }
-
-  if (fxCanvas) {
-    const context = fxCanvas.getContext("2d");
-
-    if (context) {
-      context.clearRect(
-        0,
-        0,
-        fxCanvas.width,
-        fxCanvas.height
-      );
+    if (fireworksAnimation) {
+        cancelAnimationFrame(fireworksAnimation);
+        fireworksAnimation = null;
     }
-  }
 
-  fireworksParticles = [];
+    const canvas = $("fxCanvas");
+    if (canvas) {
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
 }
 
-/* ---------- INITIALIZATION ---------- */
+/* ---------------- INITIALIZATION ---------------- */
 
-function initializeStudio() {
-  if (app) app.style.display = "none";
+if (app) app.style.display = "none";
+if (gate) gate.style.display = "flex";
 
-  if (gate) gate.style.display = "flex";
-
-  if (convertBtn) convertBtn.disabled = true;
-
-  if (fileTypes) {
-    fileTypes.textContent =
-      "Supported image formats: JPG, PNG, WEBP.";
-  }
-
-  if (fileInfo) {
-    fileInfo.textContent = "No file selected.";
-  }
-
-  if (engineStatus) {
-    engineStatus.textContent = "Engine ready";
-  }
-
-  if (engineProgress) {
-    engineProgress.value = 0;
-  }
-
-  if (engineLog) {
-    engineLog.textContent = "DADUANA STUDIO ENGINE INITIALIZED";
-  }
-
-  if (accessCode) {
-    accessCode.value = "";
-  }
-
-  if (placeholder) {
-    placeholder.style.display = "none";
-  }
-
-  if (asciiOutput) {
-    asciiOutput.style.display = "none";
-  }
-
-  if (kakashiPortrait) {
-    kakashiPortrait.style.display = "block";
-  }
-
-  drawKakashi();
-
-  document.body.style.overflowY = "auto";
-
-  logEngine("SYSTEM READY");
+if ($("adminControls")) {
+    $("adminControls").style.display = "none";
 }
 
-window.addEventListener("beforeunload", function () {
-  stopFireworks();
+if ($("playBtn")) {
+    $("playBtn").disabled = true;
+}
 
-  if (videoRecorder && videoRecorder.state === "recording") {
-    videoRecorder.stop();
-  }
-});
+if ($("progress")) {
+    $("progress").value = 0;
+}
 
-window.addEventListener("resize", function () {
-  if (fxCanvas && fireworksFrame) {
-    fxCanvas.width = window.innerWidth * devicePixelRatio;
-    fxCanvas.height = window.innerHeight * devicePixelRatio;
-  }
-});
+updateAccessDisplay();
 
-initializeStudio();
+log("Daduana Studio engine initialized.");
+log("Waiting for access...");
 
-/* ==========================================
-   END OF DADUANA STUDIO JAVASCRIPT
-========================================== */
-         
+/* ---------------- END OF DADUANA STUDIO ---------------- */
+
+})();
+               
