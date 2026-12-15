@@ -1588,3 +1588,21 @@ footer {
   height: auto;
   max-height: 650px;
 }
+
+/* ANDROID FULLSCREEN FALLBACK */
+body.stage-fullscreen-fallback {
+  overflow: hidden !important;
+}
+
+body.stage-fullscreen-fallback #stage {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  background: #07050f !important;
+}
