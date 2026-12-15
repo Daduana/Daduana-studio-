@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090713">
-<title>Daduana Studio — ASCII Media Lab</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090713">
+  <title>Daduana Studio — ASCII Media Lab</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -16,14 +16,27 @@
     <p class="eyebrow">PRIVATE CREATIVE ACCESS</p>
     <h1>DADUANA <span>STUDIO</span></h1>
     <p>Transform images and videos into living ASCII art.</p>
-    <input id="accessCode" type="password" placeholder="Enter access code">
-    <button id="unlockBtn" class="primary">UNLOCK STUDIO →</button>
+
+    <input id="accessCode" type="password"
+      placeholder="Enter access token (optional)">
+
+    <button id="unlockBtn" class="primary">
+      ENTER STUDIO →
+    </button>
+
+    <a class="whatsapp-contact"
+      href="https://wa.me/923184493200"
+      target="_blank" rel="noopener">
+      NEED A TOKEN? CONTACT ON WHATSAPP
+    </a>
+
     <p id="gateMessage"></p>
-    <small>20 one-time guest codes · Private admin access</small>
+    <small>ONE FREE IMAGE · TOKENS RS. 250 EACH</small>
   </div>
 </div>
 
 <main id="app" class="hidden">
+
   <header>
     <div class="brand">♛ <span>DADUANA <b>STUDIO</b></span></div>
     <div class="status"><i></i> SYSTEM ONLINE</div>
@@ -50,12 +63,18 @@
         <b>SELECT MEDIA</b>
         <small id="fileTypes">PNG · JPG · WEBP</small>
       </label>
-      <input id="mediaFile" type="file" accept="image/*" hidden>
+
+      <input id="mediaFile" type="file"
+        accept="image/*" hidden>
+
       <p id="fileInfo">No file selected</p>
 
       <div class="divider"></div>
+
       <h3>02 / RENDER ENGINE</h3>
-      <p class="description">Automatic monochrome processing.</p>
+      <p class="description">
+        Automatic high-detail monochrome processing.
+      </p>
 
       <button id="convertBtn" class="primary" disabled>
         GENERATE ASCII
@@ -69,25 +88,34 @@
     </aside>
 
     <section class="panel viewer">
+
       <div class="viewer-head">
         <div><i></i> LIVE PREVIEW</div>
         <button id="fullscreenBtn">⛶</button>
       </div>
 
       <div id="stage">
+
         <div id="placeholder">
           <strong>⟡</strong>
-          <b>AWAITING MEDIA</b>
-          <small>Your artwork will appear here.</small>
+          <b>KAKASHI — STUDIO MASCOT</b>
+          <small>Upload media to begin.</small>
+          <pre id="kakashiPortrait"></pre>
         </div>
+
         <pre id="asciiOutput"></pre>
       </div>
 
       <div class="playback">
         <button id="playBtn" disabled>▶</button>
-        <div class="track"><div id="progress"></div></div>
+        <div class="track">
+          <div id="progress"></div>
+        </div>
         <span id="timeLabel">00:00</span>
-        <label><input id="audioToggle" type="checkbox" checked> AUDIO</label>
+        <label>
+          <input id="audioToggle" type="checkbox" checked>
+          AUDIO
+        </label>
       </div>
 
       <div class="actions">
@@ -97,34 +125,45 @@
         <button id="savePngBtn" disabled>↓ PNG</button>
         <button id="saveVideoBtn" disabled>↓ WEBM</button>
       </div>
+
     </section>
 
     <aside class="panel output-panel">
+
       <h3>03 / OUTPUT</h3>
 
       <div class="info-card">
         <span>▧</span>
         <b>IMAGE EXPORT</b>
         <small>Save your ASCII artwork.</small>
-        <button id="exportImageBtn" disabled>EXPORT IMAGE</button>
+        <button id="exportImageBtn" disabled>
+          EXPORT IMAGE
+        </button>
       </div>
 
       <div class="info-card">
         <span>▷</span>
         <b>VIDEO EXPORT</b>
         <small>Record your animated artwork.</small>
-        <button id="exportVideoBtn" disabled>EXPORT VIDEO</button>
+        <button id="exportVideoBtn" disabled>
+          EXPORT VIDEO
+        </button>
       </div>
 
       <div class="engine-info">
         <span>ACCESS</span><b id="accessLabel">GUEST</b>
         <span>STATUS</span><b id="usageStatus">READY</b>
       </div>
+
     </aside>
   </section>
 
   <section class="code-panel panel">
-    <div class="code-title"><i></i> RENDER ENGINE <span>LIVE SYSTEM</span></div>
+    <div class="code-title">
+      <i></i> RENDER ENGINE
+      <span>LIVE SYSTEM</span>
+    </div>
+
     <pre>function renderAscii(frame) {
   const pixels = samplePixels(frame);
   const grayscale = calculateLuminance(pixels);
@@ -134,11 +173,12 @@
   </section>
 
   <footer>MADE WITH ♥ FOR DADUANA · STUDIO</footer>
+
 </main>
 
 <video id="sourceVideo" playsinline hidden></video>
 
 <script src="script.js"></script>
 </body>
-  </html>
-        
+        </html>
+  
