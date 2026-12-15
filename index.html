@@ -10,6 +10,9 @@
 </head>
 <body>
 
+<canvas id="fxCanvas"></canvas>
+
+<!-- ACCESS PAGE -->
 <div id="gate" class="gate">
   <div class="gate-card">
     <div class="logo">♛</div>
@@ -17,24 +20,80 @@
     <h1>DADUANA <span>STUDIO</span></h1>
     <p>Transform images and videos into living ASCII art.</p>
 
-    <input id="accessCode" type="password"
-      placeholder="Enter access token (optional)">
+    <input
+      id="accessCode"
+      type="text"
+      placeholder="Enter access code or token"
+      autocomplete="off"
+    >
 
     <button id="unlockBtn" class="primary">
       ENTER STUDIO →
     </button>
 
-    <a class="whatsapp-contact"
-      href="https://wa.me/923184493200"
-      target="_blank" rel="noopener">
-      NEED A TOKEN? CONTACT ON WHATSAPP
-    </a>
-
     <p id="gateMessage"></p>
-    <small>ONE FREE IMAGE · TOKENS RS. 250 EACH</small>
+
+    <div class="free-notice">
+      ✦ ONE FREE IMAGE GENERATION ✦
+    </div>
+
+    <div class="store">
+      <h2>GET GENERATION TOKENS</h2>
+      <p>One token gives you 3 generations.</p>
+
+      <div class="packages">
+
+        <div class="package">
+          <h3>MINI</h3>
+          <strong>Rs. 199</strong>
+          <p>1 Token · 3 Generations</p>
+          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Mini%20package%20for%20Rs.%20199."
+             target="_blank" rel="noopener">
+            BUY MINI
+          </a>
+        </div>
+
+        <div class="package">
+          <h3>CREATOR</h3>
+          <strong>Rs. 499</strong>
+          <p>3 Tokens · 9 Generations</p>
+          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Creator%20package%20for%20Rs.%20499."
+             target="_blank" rel="noopener">
+            BUY CREATOR
+          </a>
+        </div>
+
+        <div class="package popular">
+          <span class="popular-label">MOST POPULAR</span>
+          <h3>PRO STUDIO</h3>
+          <strong>Rs. 699</strong>
+          <p>5 Tokens · 15 Generations</p>
+          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Pro%20Studio%20package%20for%20Rs.%20699."
+             target="_blank" rel="noopener">
+            BUY PRO
+          </a>
+        </div>
+
+        <div class="package">
+          <h3>ULTIMATE</h3>
+          <strong>Rs. 1,499</strong>
+          <p>10 Tokens · 30 Generations</p>
+          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Ultimate%20package%20for%20Rs.%201499."
+             target="_blank" rel="noopener">
+            BUY ULTIMATE
+          </a>
+        </div>
+
+      </div>
+
+      <p class="store-contact">
+        Need help? WhatsApp: 03184493200
+      </p>
+    </div>
   </div>
 </div>
 
+<!-- MAIN STUDIO -->
 <main id="app" class="hidden">
 
   <header>
@@ -48,8 +107,25 @@
     <small>Every pixel has a character.</small>
   </section>
 
+  <!-- ACCESS INFORMATION -->
+  <section class="access-strip panel">
+    <div>
+      <small>ACCESS MODE</small>
+      <strong id="accessLabel">GUEST</strong>
+    </div>
+    <div>
+      <small>GENERATION STATUS</small>
+      <strong id="usageStatus">READY</strong>
+    </div>
+    <div>
+      <small>GENERATIONS LEFT</small>
+      <strong id="remainingCount">1 FREE IMAGE</strong>
+    </div>
+  </section>
+
   <section class="workspace">
 
+    <!-- LEFT CONTROLS -->
     <aside class="panel controls">
       <h3>01 / MEDIA INPUT</h3>
 
@@ -64,8 +140,7 @@
         <small id="fileTypes">PNG · JPG · WEBP</small>
       </label>
 
-      <input id="mediaFile" type="file"
-        accept="image/*" hidden>
+      <input id="mediaFile" type="file" accept="image/*" hidden>
 
       <p id="fileInfo">No file selected</p>
 
@@ -87,6 +162,7 @@
       </div>
     </aside>
 
+    <!-- CENTRAL PREVIEW -->
     <section class="panel viewer">
 
       <div class="viewer-head">
@@ -128,6 +204,7 @@
 
     </section>
 
+    <!-- RIGHT OUTPUT -->
     <aside class="panel output-panel">
 
       <h3>03 / OUTPUT</h3>
@@ -151,14 +228,15 @@
       </div>
 
       <div class="engine-info">
-        <span>ACCESS</span><b id="accessLabel">GUEST</b>
-        <span>STATUS</span><b id="usageStatus">READY</b>
+        <span>ACCESS</span><b id="accessType">STANDARD</b>
+        <span>STATUS</span><b id="outputStatus">READY</b>
       </div>
 
     </aside>
 
   </section>
 
+  <!-- LIVE PROCESSING PANEL -->
   <section class="code-panel panel">
     <div class="code-title">
       <i></i> LIVE RENDER ACTIVITY
@@ -173,13 +251,29 @@
 [WAITING] Select an image or video to begin.</pre>
   </section>
 
-  <footer>MADE WITH ♥ FOR DADUANA · STUDIO</footer>
+  <footer>
+    MADE WITH ♥ FOR DADUANA · CREATED BY TALAL HUSSAIN
+  </footer>
 
 </main>
+
+<!-- AREEBA SECRET WELCOME -->
+<div id="areebaWelcome" class="hidden">
+  <div class="areeba-card">
+    <div class="areeba-heart">♥</div>
+    <p class="eyebrow">A SPECIAL VISITOR HAS ARRIVED</p>
+    <h1>WELCOME,<br><span>AREEBA</span> ❤️</h1>
+    <p>The whole studio was waiting for you.</p>
+    <div class="areeba-signature">You have your own special place here.</div>
+    <button id="closeAreebaWelcome" class="primary">
+      ENTER YOUR STUDIO ✨
+    </button>
+  </div>
+</div>
 
 <video id="sourceVideo" playsinline hidden></video>
 
 <script src="script.js"></script>
 </body>
       </html>
-      
+    
