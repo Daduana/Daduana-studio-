@@ -1070,8 +1070,60 @@ stage.style.setProperty(
   }
 
   // ---------- PLAYBACK ----------
+  function stopPlayback() {
+    if (animationTimer) {
+      clearInterval(animationTimer);
+      animationTimer = null;
+    }
 
-  currentFrameIndex + 1);
+    isPlaying = false;
+
+    if (sourceVideo) {
+      sourceVideo.pause();
+    }
+
+    if (playBtn) {
+      playBtn.textContent = "▶ Play";
+    }
+  }
+
+  function startPlayback() {
+    if (!currentFrames.length) return;
+
+    stopPlayback();
+
+    if (currentFrameIndex >= currentFrames.length - 1) {
+      displayVideoFrame(0);
+    }
+
+    isPlaying = true;
+
+    if (sourceVideo) {
+      sourceVideo.currentTime = 0;
+      sourceVideo.muted = !audioToggle.checked;
+      sourceVideo.volume = 1;
+
+      sourceVideo.play().catch(error => {
+        log("Audio playback could not start: " + error.message);
+      });
+    }
+
+    if (playBtn) {
+      playBtn.textContent = "Ⅱ Pause";
+    }
+
+    const frameDelay = Math.max(
+      40,
+      (videoDuration * 1000) / currentFrames.length
+    );
+
+    animationTimer = setInterval(() => {
+      if (currentFrameIndex >= currentFrames.length - 1) {
+        stopPlayback();
+        return;
+      }
+
+      displayVideoFrame(currentFrameIndex + 1);
     }, frameDelay);
   }
 
@@ -1082,6 +1134,7 @@ stage.style.setProperty(
       startPlayback();
     }
   }
+
 
   // ---------- RESTART ----------
 
