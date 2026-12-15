@@ -1,6 +1,6 @@
 
 /* ==========================================
-   DADUANA STUDIO — MAIN ENGINE
+   DADUANA STUDIO — COMPLETE MAIN ENGINE
    ========================================== */
 
 const USER_CODES = [
@@ -14,6 +14,7 @@ const USER_CODES = [
 ];
 
 const ADMIN_CODE = "KHANDANI";
+const TOKEN_LIMIT = 3;
 
 const $ = id => document.getElementById(id);
 
@@ -27,21 +28,52 @@ const video = $("sourceVideo");
 let kind = "image";
 let image = null;
 let fileURL = null;
-
 let playing = false;
 let raf = 0;
 let renderId = 0;
-
 let rows = [];
 let lastText = "";
 let lastVideoRender = 0;
 let recording = false;
-let generationAuthorized = false;
 let currentAdmin = false;
+let generationAuthorized = false;
 
-const ramp =
-  "@#W$9876543210?!abc;:+=-,._ ";
+const ramp = "@#W$9876543210?!abc;:+=-,._ ";
 
+/* ==========================================
+   LIVE ENGINE PANEL
+   ========================================== */
+
+let engineLines = [];
+
+function engineLog(message) {
+  const time = new Date().toLocaleTimeString();
+  engineLines.push(`[${time}] ${message}`);
+
+  if (engineLines.length > 45) {
+    engineLines.shift();
+  }
+
+  $("engineLog").textContent = engineLines.join("\n");
+  $("engineLog").scrollTop = $("engineLog").scrollHeight;
+}
+
+function engineProgress(value, status) {
+  $("engineProgress").style.width =
+    Math.max(0, Math.min(100, value)) + "%";
+
+  if (status) {
+    $("engineStatus").textContent = status;
+  }
+}
+
+function resetEngine() {
+  engineLines = [];
+  $("engineLog").textContent =
+    "[SYSTEM] Daduana Studio engine ready.\n[WAITING] Select media to begin.";
+
+  engineProgress(0, "STANDBY");
+}
 
 /* ==========================================
    KAKASHI SHOWCASE PORTRAIT
@@ -49,48 +81,55 @@ const ramp =
 
 function drawKakashi() {
   const art = [
-"              111111111              ",
-"           111222222221111           ",
-"         112222222222222211          ",
-"        12222222222222222221         ",
-"       1222333333333333222221        ",
-"      122233333333333333322221       ",
-"     12223333333333333333322221      ",
-"     12223333333333333333322221      ",
-"    1222333333333333333333322221     ",
-"    1222333333333333333333322221     ",
-"    1222333333333333333333322221     ",
-"    1222333333333333333333322221     ",
-"     12223333333333333333322221      ",
-"      122233333333333333322221       ",
-"       1222333333333333222221        ",
-"        1222333333333222221          ",
-"          122233333222221            ",
-"            1223332221               ",
-"             1233321                 ",
-"              12321                  ",
-"          444444444444444            ",
-"        4444555555555554444          ",
-"       444455555555555554444         ",
-"      44445555555555555554444        ",
-"     4444555555555555555554444       ",
-"    444455555555555555555554444      ",
-"   44445555555555555555555554444     ",
-"  4444555555555555555555555554444    ",
-"  4444555555555555555555555554444    ",
-"   44445555555555555555555554444     ",
-"    444455555555555555555554444      ",
-"      4444555555555555555444         ",
-"        444455555555554444           ",
-"           44444444444               ",
-"          6666666666666              ",
-"        66666666666666666            ",
-"      666666666666666666666          ",
-"     66666666666666666666666         ",
-"    6666666666666666666666666        ",
-"   666666666666666666666666666       ",
-"  66666666666666666666666666666      "
+"                 HHHHH                 ",
+"              HHHHHHHHHHH              ",
+"            HHHHHHHHHHHHHHH            ",
+"          HHHHHHHHHHHHHHHHHHH          ",
+"        HHHHHHHHHHHHHHHHHHHHHHH        ",
+"       HHHHHDDHHHHHHHHHHHDDHHHHH       ",
+"      HHHHHHDDHHHHHHHHHHHDDHHHHHH      ",
+"     HHHHHHHHDDHHHHHHHHHDDHHHHHHHH     ",
+"    HHHHHHHHHHDDDDDDDDDDDHHHHHHHHHH    ",
+"    HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH    ",
+"    HHHHHHHHHHMMMMMMMMMMMMMHHHHHHHHH    ",
+"     HHHHHHHHHMMMMMMMMMMMMMHHHHHHHH     ",
+"      HHHHHHHHMMMMMMMMMMMMMHHHHHHH      ",
+"       HHHHHHHHHHHHHHHHHHHHHHHHH        ",
+"        HHHHHHHHHHHHHHHHHHHHHHH         ",
+"         BBBBBBBBBBBBBBBBBBBBB          ",
+"         BMMMMMMMMMMMMMMMMMMMB          ",
+"         BBBBBBBBBBBBBBBBBBBBB          ",
+"          EEEEEEEEEEEEEEEEEEE           ",
+"         EEEEEEEEEEEEEEEEEEEEE          ",
+"        EEEEWWWWEEEEEEEEERRREEEE        ",
+"        EEEWWWWWWEEEEEEEEERRRRREE       ",
+"        EEEEEEEEEEEEEEEEEERRRRREE       ",
+"         EEEEEEEEEEEEEEEEEEEEEEE        ",
+"          EEEEEEEEEEEEEEEEEEE           ",
+"           KKKKKKKKKKKKKKKKK            ",
+"          KKKKKKKKKKKKKKKKKKK           ",
+"         KKKKKKKKKKKKKKKKKKKKK          ",
+"        KKKKKKKKKKKKKKKKKKKKKKK         ",
+"       KKKKKKKKKKKKKKKKKKKKKKKKK        ",
+"      KKKKKKKKKKKKKKKKKKKKKKKKKKK       ",
+"       VVVVVVVVVVVVVVVVVVVVVVVVV         ",
+"      VVVVVVVVVVVVVVVVVVVVVVVVVVV        ",
+"     VVVVVVVVVVVVVVVVVVVVVVVVVVVVV       ",
+"    VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV      ",
+"   VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV     "
   ];
+
+  const colors = {
+    H: "#e8edf5",
+    D: "#75849a",
+    M: "#aebed0",
+    B: "#258bd4",
+    E: "#e6b99f",
+    W: "#f8fafc",
+    R: "#ff263f",
+    K: "#111827",
+    V: "#263d58"
+  };
 
   const portrait = $("kakashiPortrait");
   if (!portrait) return;
@@ -98,39 +137,36 @@ function drawKakashi() {
   portrait.innerHTML = art.map(line =>
     [...line].map(char => {
       if (char === " ") return " ";
-      return `<span class="k-digit d${char}">${char}</span>`;
+
+      return `<span class="k-pixel" style="
+        color:${colors[char] || "#fff"};
+        text-shadow:0 0 5px currentColor;
+      ">█</span>`;
     }).join("")
   ).join("\n");
 }
 
 drawKakashi();
 
-
 /* ==========================================
-   ACCESS AND TOKEN SYSTEM
+   TOKEN SYSTEM
    ========================================== */
 
-function getUsedCodes() {
+function getTokenUses() {
   try {
     return JSON.parse(
-      localStorage.getItem("daduanaUsedCodes") || "[]"
+      localStorage.getItem("daduanaTokenUses") || "{}"
     );
   } catch {
-    return [];
+    return {};
   }
 }
 
-function openStudio(admin) {
-  currentAdmin = admin;
-
-  gate.classList.add("hidden");
-  app.classList.remove("hidden");
-
-  $("accessLabel").textContent =
-    admin ? "ADMIN" : "GUEST";
-
-  updateUsageStatus();
-  drawKakashi();
+function saveTokenUses(data) {
+  localStorage.setItem(
+    "daduanaTokenUses",
+    JSON.stringify(data)
+  );
 }
 
 function updateUsageStatus() {
@@ -148,10 +184,26 @@ function updateUsageStatus() {
   if (!freeUsed) {
     $("usageStatus").textContent = "FREE IMAGE AVAILABLE";
   } else if (pending) {
-    $("usageStatus").textContent = "TOKEN READY";
+    const uses = getTokenUses();
+    const remaining = TOKEN_LIMIT - (uses[pending] || 0);
+    $("usageStatus").textContent =
+      remaining + " TOKEN USES LEFT";
   } else {
     $("usageStatus").textContent = "TOKEN REQUIRED";
   }
+}
+
+function openStudio(admin) {
+  currentAdmin = admin;
+
+  gate.classList.add("hidden");
+  app.classList.remove("hidden");
+
+  $("accessLabel").textContent =
+    admin ? "ADMIN" : "GUEST";
+
+  updateUsageStatus();
+  drawKakashi();
 }
 
 function unlock() {
@@ -170,9 +222,11 @@ function unlock() {
       return;
     }
 
-    if (getUsedCodes().includes(code)) {
+    const uses = getTokenUses();
+
+    if ((uses[code] || 0) >= TOKEN_LIMIT) {
       $("gateMessage").textContent =
-        "This token has already been used.";
+        "This token has no uses remaining.";
       return;
     }
 
@@ -189,14 +243,11 @@ $("accessCode").addEventListener("keydown", e => {
   if (e.key === "Enter") unlock();
 });
 
-/* Restore an existing session */
-
 if (sessionStorage.getItem("daduanaAdmin") === "yes") {
   openStudio(true);
 } else if (sessionStorage.getItem("daduanaGuest") === "yes") {
   openStudio(false);
 }
-
 
 /* ==========================================
    GENERATION AUTHORIZATION
@@ -205,22 +256,21 @@ if (sessionStorage.getItem("daduanaAdmin") === "yes") {
 function authorizeGeneration() {
   if (currentAdmin) return true;
 
-  // One free IMAGE generation only.
   if (
     kind === "image" &&
     localStorage.getItem("daduanaFreeImageUsed") !== "yes"
   ) {
     localStorage.setItem("daduanaFreeImageUsed", "yes");
     updateUsageStatus();
+    engineLog("FREE IMAGE GENERATION AUTHORIZED");
     return true;
   }
 
   let code = sessionStorage.getItem("daduanaPendingToken");
 
-  // Ask for a token when one is required.
   if (!code) {
     code = prompt(
-      "A token is required for this generation.\nPrice: Rs. 250 per token."
+      "Enter your token code.\nEach token allows 3 generations.\nPrice: Rs. 250."
     );
 
     if (!code) return false;
@@ -233,28 +283,26 @@ function authorizeGeneration() {
     return false;
   }
 
-  const used = getUsedCodes();
+  const uses = getTokenUses();
+  const used = uses[code] || 0;
 
-  if (used.includes(code)) {
-    alert("This token has already been used.");
+  if (used >= TOKEN_LIMIT) {
+    alert("This token has no uses remaining.");
     sessionStorage.removeItem("daduanaPendingToken");
     updateUsageStatus();
     return false;
   }
 
-  used.push(code);
-
-  localStorage.setItem(
-    "daduanaUsedCodes",
-    JSON.stringify(used)
-  );
+  uses[code] = used + 1;
+  saveTokenUses(uses);
 
   sessionStorage.removeItem("daduanaPendingToken");
 
   updateUsageStatus();
+  engineLog("TOKEN ACCEPTED — " + (TOKEN_LIMIT - uses[code]) + " USES REMAINING");
+
   return true;
 }
-
 
 /* ==========================================
    MEDIA TYPE TABS
@@ -267,7 +315,6 @@ document.querySelectorAll(".tab").forEach(btn => {
     );
 
     btn.classList.add("active");
-
     kind = btn.dataset.kind;
 
     clearMedia();
@@ -276,20 +323,17 @@ document.querySelectorAll(".tab").forEach(btn => {
       kind === "image" ? "image/*" : "video/*";
 
     $("fileTypes").textContent =
-      kind === "image"
-        ? "PNG · JPG · WEBP"
-        : "MP4 · WEBM";
+      kind === "image" ? "PNG · JPG · WEBP" : "MP4 · WEBM";
+
+    engineLog("MODE CHANGED TO " + kind.toUpperCase());
   };
 });
-
 
 /* ==========================================
    FILE LOADING
    ========================================== */
 
-input.onchange = e => {
-  loadFile(e.target.files[0]);
-};
+input.onchange = e => loadFile(e.target.files[0]);
 
 function loadFile(file) {
   if (!file) return;
@@ -309,15 +353,21 @@ function loadFile(file) {
   $("fileInfo").textContent = file.name;
   $("placeholder").style.display = "none";
 
+  engineLog("FILE SELECTED: " + file.name);
+  engineProgress(5, "LOADING");
+
   if (kind === "image") {
     image = new Image();
 
     image.onload = () => {
       $("convertBtn").disabled = false;
+      engineProgress(100, "READY");
+      engineLog("IMAGE LOADED — READY TO GENERATE");
     };
 
     image.onerror = () => {
       alert("Could not load this image.");
+      engineProgress(0, "ERROR");
     };
 
     image.src = fileURL;
@@ -328,14 +378,16 @@ function loadFile(file) {
 
     video.onloadedmetadata = () => {
       $("convertBtn").disabled = false;
+      engineProgress(100, "READY");
+      engineLog("VIDEO LOADED — READY TO GENERATE");
     };
 
     video.onerror = () => {
       alert("Could not load this video.");
+      engineProgress(0, "ERROR");
     };
   }
 }
-
 
 /* ==========================================
    CLEAR AND RESET
@@ -353,10 +405,7 @@ function clearMedia() {
   video.removeAttribute("src");
   video.load();
 
-  if (fileURL) {
-    URL.revokeObjectURL(fileURL);
-  }
-
+  if (fileURL) URL.revokeObjectURL(fileURL);
   fileURL = null;
 
   output.textContent = "";
@@ -370,7 +419,6 @@ function clearMedia() {
 
   $("playBtn").textContent = "▶";
   $("playBtn").disabled = true;
-
   $("restartBtn").disabled = true;
   $("savePngBtn").disabled = true;
   $("saveTxtBtn").disabled = true;
@@ -380,17 +428,16 @@ function clearMedia() {
   $("convertBtn").disabled = true;
 
   $("fileInfo").textContent = "No file selected";
-
   $("placeholder").style.display = "block";
 
+  resetEngine();
   drawKakashi();
 }
 
 $("clearBtn").onclick = clearMedia;
 
-
 /* ==========================================
-   IMAGE AND VIDEO DIMENSIONS
+   DIMENSIONS
    ========================================== */
 
 function dimensions(source) {
@@ -407,17 +454,16 @@ function dimensions(source) {
   };
 }
 
-
 /* ==========================================
-   HIGH DETAIL MONOCHROME ENGINE
+   ASCII CONVERSION ENGINE
    ========================================== */
 
-function makeRows(source) {
+function makeRows(source, report = false) {
   const size = dimensions(source);
 
   if (!size.width || !size.height) return [];
 
-  const maxWidth = kind === "video" ? 155 : 205;
+  const maxWidth = kind === "video" ? 155 : 225;
 
   const width = Math.min(
     maxWidth,
@@ -430,7 +476,6 @@ function makeRows(source) {
   );
 
   const canvas = document.createElement("canvas");
-
   canvas.width = width;
   canvas.height = height;
 
@@ -457,7 +502,6 @@ function makeRows(source) {
         pixels[i + 1] * 0.587 +
         pixels[i + 2] * 0.114;
 
-      // Improve contrast without destroying details.
       const contrast = Math.max(
         0,
         Math.min(255, (luminance - 128) * 1.22 + 128)
@@ -465,20 +509,24 @@ function makeRows(source) {
 
       const index = Math.min(
         ramp.length - 1,
-        Math.floor(
-          (255 - contrast) / 256 * ramp.length
-        )
+        Math.floor((255 - contrast) / 256 * ramp.length)
       );
 
       line += ramp[index];
     }
 
     result.push(line);
+
+    if (report && y % 8 === 0) {
+      engineProgress(
+        10 + (y / height) * 80,
+        "PROCESSING"
+      );
+    }
   }
 
   return result;
 }
-
 
 /* ==========================================
    DISPLAY ASCII OUTPUT
@@ -493,13 +541,11 @@ function showRows(lines) {
   output.textContent = "";
   output.style.display = "block";
   output.style.width = "max-content";
-
   output.style.color = "#f1f1f1";
   output.style.textShadow = "0 0 3px #ffffff55";
 
   $("placeholder").style.display = "none";
 
-  // Fit the output to the available preview width.
   const longest = Math.max(
     1,
     ...lines.map(line => line.length)
@@ -532,10 +578,7 @@ function renderProgressively(lines) {
   function step() {
     if (id !== renderId) return;
 
-    const end = Math.min(
-      position + speed,
-      lines.length
-    );
+    const end = Math.min(position + speed, lines.length);
 
     output.textContent +=
       lines.slice(position, end).join("\n") +
@@ -545,12 +588,14 @@ function renderProgressively(lines) {
 
     if (position < lines.length) {
       setTimeout(() => requestAnimationFrame(step), 18);
+    } else {
+      engineProgress(100, "COMPLETE");
+      engineLog("ASCII RENDER COMPLETE");
     }
   }
 
   step();
 }
-
 
 /* ==========================================
    GENERATE BUTTON
@@ -563,6 +608,10 @@ $("convertBtn").onclick = () => {
   if (!authorizeGeneration()) return;
 
   generationAuthorized = true;
+
+  engineProgress(5, "STARTING");
+  engineLog("GENERATION AUTHORIZED");
+  engineLog("STARTING ASCII CONVERSION");
 
   if (kind === "image") {
     renderImage();
@@ -580,11 +629,14 @@ $("convertBtn").onclick = () => {
 function renderImage() {
   if (!image || !generationAuthorized) return;
 
-  const lines = makeRows(image);
+  engineLog("READING IMAGE PIXELS");
+
+  const lines = makeRows(image, true);
+
+  engineLog("BUILDING CHARACTER MATRIX");
 
   renderProgressively(lines);
 }
-
 
 /* ==========================================
    VIDEO FRAME RENDERING
@@ -608,14 +660,17 @@ function drawVideoFrame(force = false) {
   const lines = makeRows(video);
 
   showRows(lines);
-
   output.textContent = lines.join("\n");
 
   $("progress").style.width =
     (video.currentTime / video.duration * 100 || 0) + "%";
 
-  $("timeLabel").textContent =
-    formatTime(video.currentTime);
+  $("timeLabel").textContent = formatTime(video.currentTime);
+
+  engineProgress(
+    video.currentTime / video.duration * 100 || 0,
+    "VIDEO RENDER"
+  );
 }
 
 function formatTime(seconds) {
@@ -628,7 +683,6 @@ function formatTime(seconds) {
   );
 }
 
-
 /* ==========================================
    VIDEO ANIMATION
    ========================================== */
@@ -637,7 +691,6 @@ function animateVideo() {
   if (!playing || !generationAuthorized) return;
 
   drawVideoFrame();
-
   raf = requestAnimationFrame(animateVideo);
 }
 
@@ -649,12 +702,9 @@ $("playBtn").onclick = async () => {
 
     try {
       await video.play();
-
       playing = true;
       $("playBtn").textContent = "Ⅱ";
-
       animateVideo();
-
     } catch (error) {
       alert("Video playback could not start.");
     }
@@ -662,27 +712,21 @@ $("playBtn").onclick = async () => {
   } else {
     video.pause();
     playing = false;
-
     cancelAnimationFrame(raf);
-
     $("playBtn").textContent = "▶";
   }
 };
 
 video.addEventListener("ended", () => {
   playing = false;
-
   cancelAnimationFrame(raf);
-
   $("playBtn").textContent = "▶";
 });
 
 video.addEventListener("pause", () => {
   if (!recording) {
     playing = false;
-
     cancelAnimationFrame(raf);
-
     $("playBtn").textContent = "▶";
   }
 });
@@ -691,14 +735,12 @@ $("restartBtn").onclick = () => {
   if (!video.src || !generationAuthorized) return;
 
   video.currentTime = 0;
-
   drawVideoFrame(true);
 };
 
 $("audioToggle").onchange = () => {
   video.muted = !$("audioToggle").checked;
 };
-
 
 /* ==========================================
    FULLSCREEN
@@ -712,14 +754,12 @@ $("fullscreenBtn").onclick = () => {
   }
 };
 
-
 /* ==========================================
    DOWNLOAD HELPER
    ========================================== */
 
 function download(blob, name) {
   const url = URL.createObjectURL(blob);
-
   const a = document.createElement("a");
 
   a.href = url;
@@ -732,7 +772,6 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-
 /* ==========================================
    TEXT EXPORT
    ========================================== */
@@ -741,13 +780,10 @@ $("saveTxtBtn").onclick = () => {
   if (!lastText) return;
 
   download(
-    new Blob([lastText], {
-      type: "text/plain"
-    }),
+    new Blob([lastText], { type: "text/plain" }),
     "daduana-ascii.txt"
   );
 };
-
 
 /* ==========================================
    PNG EXPORT
@@ -768,7 +804,6 @@ function makeImageCanvas() {
   const height = rows.length * font * spacing + 20;
 
   const canvas = document.createElement("canvas");
-
   canvas.width = width;
   canvas.height = height;
 
@@ -790,7 +825,6 @@ function makeImageCanvas() {
 
 function savePng() {
   const canvas = makeImageCanvas();
-
   if (!canvas) return;
 
   canvas.toBlob(blob => {
@@ -800,7 +834,6 @@ function savePng() {
 
 $("savePngBtn").onclick = savePng;
 $("exportImageBtn").onclick = savePng;
-
 
 /* ==========================================
    VIDEO EXPORT — WEBM
@@ -824,31 +857,11 @@ async function recordVideo() {
   const height = 600;
 
   const canvas = document.createElement("canvas");
-
   canvas.width = width;
   canvas.height = height;
 
   const ctx = canvas.getContext("2d");
-
   const stream = canvas.captureStream(12);
-
-  // Include original video audio when the browser supports it.
-  let audioStream = null;
-
-  try {
-    const capture =
-      video.captureStream || video.mozCaptureStream;
-
-    if (capture) {
-      audioStream = capture.call(video);
-
-      audioStream.getAudioTracks().forEach(track => {
-        stream.addTrack(track);
-      });
-    }
-  } catch (error) {
-    console.warn("Audio capture unavailable:", error);
-  }
 
   let recorder;
 
@@ -858,47 +871,38 @@ async function recordVideo() {
     });
   } catch (error) {
     stream.getTracks().forEach(track => track.stop());
-
     alert("WebM recording is not supported.");
     return;
   }
 
   const parts = [];
-
   recorder.ondataavailable = event => {
     if (event.data.size) parts.push(event.data);
   };
 
-  const wasPaused = video.paused;
   const oldTime = video.currentTime;
   const oldMuted = video.muted;
+  const wasPaused = video.paused;
 
   recording = true;
-
   video.pause();
 
   try {
-    video.currentTime = 0;
-
-    await new Promise(resolve => {
-      video.addEventListener("seeked", resolve, {
-        once: true
+    if (video.currentTime !== 0) {
+      await new Promise(resolve => {
+        video.addEventListener("seeked", resolve, { once: true });
+        video.currentTime = 0;
       });
-    });
+    }
 
     video.muted = !$("audioToggle").checked;
-
     recorder.start();
-
     await video.play();
 
   } catch (error) {
     recording = false;
-
     stream.getTracks().forEach(track => track.stop());
-
     video.muted = oldMuted;
-
     alert("Could not start video recording.");
     return;
   }
@@ -911,38 +915,26 @@ async function recordVideo() {
 
     if (video.readyState >= 2) {
       const lines = makeRows(video);
+      const longest = Math.max(1, ...lines.map(line => line.length));
 
-      const longest = Math.max(
-        1,
-        ...lines.map(line => line.length)
-      );
-
-      const font = Math.min(
-        8,
-        width / (longest * 0.62)
-      );
+      const font = Math.min(8, width / (longest * 0.62));
 
       ctx.font = font + "px monospace";
       ctx.fillStyle = "#eee";
       ctx.textBaseline = "top";
 
       const lineHeight = font * 1.2;
-      const totalHeight = lines.length * lineHeight;
       const startY = Math.max(
         0,
-        (height - totalHeight) / 2
+        (height - lines.length * lineHeight) / 2
       );
 
       lines.forEach((line, i) => {
-        ctx.fillText(
-          line,
-          10,
-          startY + i * lineHeight
-        );
+        ctx.fillText(line, 10, startY + i * lineHeight);
       });
     }
 
-              if (video.ended) {
+    if (video.ended) {
       recorder.stop();
       return;
     }
@@ -952,12 +944,7 @@ async function recordVideo() {
 
   recorder.onstop = () => {
     recording = false;
-
     stream.getTracks().forEach(track => track.stop());
-
-    if (audioStream) {
-      audioStream.getTracks().forEach(track => track.stop());
-    }
 
     if (parts.length) {
       download(
@@ -969,9 +956,7 @@ async function recordVideo() {
     video.muted = oldMuted;
     video.currentTime = oldTime;
 
-    if (!wasPaused) {
-      video.play().catch(() => {});
-    }
+    if (!wasPaused) video.play().catch(() => {});
   };
 
   paint();
@@ -980,5 +965,12 @@ async function recordVideo() {
 $("saveVideoBtn").onclick = recordVideo;
 $("exportVideoBtn").onclick = recordVideo;
 
+/* ==========================================
+   ADMIN ACCESS STATUS
+   ========================================== */
+
+if (currentAdmin) {
+  $("accessLabel").textContent = "ADMIN";
+}
+
 /* END OF DADUANA STUDIO ENGINE */
- 
