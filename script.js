@@ -942,7 +942,8 @@ async function recordVideo() {
       });
     }
 
-          recorder.stop();
+              if (video.ended) {
+      recorder.stop();
       return;
     }
 
