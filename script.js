@@ -35,7 +35,10 @@
 const exportMessage = $("exportMessage");
 
 const stage = $("stage");
-  const placeholder = $("placeholder");
+let fullscreenOriginalParent = null;
+let fullscreenOriginalNextSibling = null;
+
+const placeholder = $("placeholder");
   const kakashiPortrait = $("kakashiPortrait");
   const asciiOutput = $("asciiOutput");
   const renderCanvas = $("renderCanvas");
@@ -1196,24 +1199,26 @@ function downloadFile(content, filename, type) {
   }
 
   const url = URL.createObjectURL(blob);
+  const target = exportMessage || generationMessage;
 
-  generationMessage.replaceChildren();
+  target.replaceChildren();
 
   const message = document.createElement("span");
-  message.textContent = "Your file is ready: ";
+  message.textContent = "Your file is ready. Tap below to download: ";
 
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  link.textContent = "TAP HERE TO DOWNLOAD";
+  link.textContent = "DOWNLOAD FILE";
   link.style.display = "inline-block";
-  link.style.padding = "10px";
+  link.style.padding = "12px";
+  link.style.marginTop = "8px";
   link.style.color = "#45e6ff";
   link.style.fontWeight = "900";
   link.style.textDecoration = "underline";
 
-  generationMessage.appendChild(message);
-  generationMessage.appendChild(link);
+  target.appendChild(message);
+  target.appendChild(link);
 
   setTimeout(() => {
     URL.revokeObjectURL(url);
@@ -1537,6 +1542,16 @@ async function toggleFullscreen() {
       console.warn("Fullscreen exit:", error);
     }
 
+    if (fallbackActive && fullscreenOriginalParent) {
+      fullscreenOriginalParent.insertBefore(
+        stage,
+        fullscreenOriginalNextSibling
+      );
+
+      fullscreenOriginalParent = null;
+      fullscreenOriginalNextSibling = null;
+    }
+
     document.body.classList.remove(
       "stage-fullscreen-fallback"
     );
@@ -1562,6 +1577,11 @@ async function toggleFullscreen() {
     !document.fullscreenElement &&
     !document.webkitFullscreenElement
   ) {
+    fullscreenOriginalParent = stage.parentNode;
+    fullscreenOriginalNextSibling = stage.nextSibling;
+
+    document.body.appendChild(stage);
+
     document.body.classList.add(
       "stage-fullscreen-fallback"
     );
@@ -1571,7 +1591,7 @@ async function toggleFullscreen() {
     fitAsciiPreview(currentImageText)
   );
 }
-   
+
 
 
     
