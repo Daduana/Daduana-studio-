@@ -1572,4 +1572,12 @@ footer {
 /* =========================================
    END OF DADUANA STUDIO CSS
 ========================================= */
-     
+     /* FIX: SHOW GENERATED ASCII OUTPUT */
+
+#asciiOutput:not(.hidden) {
+  display: block !important;
+}
+
+#placeholder.hidden {
+  display: none !important;
+}
