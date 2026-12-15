@@ -730,7 +730,10 @@
       if (!image.naturalWidth || !image.naturalHeight) {
         throw new Error("The selected image is empty.");
       }
-
+stage.style.setProperty(
+  "--media-ratio",
+  `${image.naturalWidth} / ${image.naturalHeight}`
+);
       setEngineProgress(20, "Loading image...");
       log("Image loaded successfully.");
 
@@ -860,7 +863,10 @@
       }
 
       videoDuration = duration;
-
+stage.style.setProperty(
+  "--media-ratio",
+  `${sourceVideo.videoWidth} / ${sourceVideo.videoHeight}`
+);
       const settings = getSettings();
 
       const outputWidth = settings.width;
@@ -1065,46 +1071,7 @@
 
   // ---------- PLAYBACK ----------
 
-  function stopPlayback() {
-    if (animationTimer) {
-      clearInterval(animationTimer);
-      animationTimer = null;
-    }
-
-    isPlaying = false;
-
-    if (playBtn) {
-      playBtn.textContent = "▶ Play";
-    }
-  }
-
-  function startPlayback() {
-    if (!currentFrames.length) return;
-
-    stopPlayback();
-
-    if (currentFrameIndex >= currentFrames.length - 1) {
-      displayVideoFrame(0);
-    }
-
-    isPlaying = true;
-
-    if (playBtn) {
-      playBtn.textContent = "Ⅱ Pause";
-    }
-
-    const frameDelay = Math.max(
-      40,
-      (videoDuration * 1000) / currentFrames.length
-    );
-
-    animationTimer = setInterval(() => {
-      if (currentFrameIndex >= currentFrames.length - 1) {
-        stopPlayback();
-        return;
-      }
-
-      displayVideoFrame(currentFrameIndex + 1);
+  currentFrameIndex + 1);
     }, frameDelay);
   }
 
@@ -1118,19 +1085,62 @@
 
   // ---------- RESTART ----------
 
-  function restartOutput() {
-    stopPlayback();
+  function stopPlayback() {
+  if (animationTimer) {
+    clearInterval(animationTimer);
+    animationTimer = null;
+  }
 
-    if (lastOutputKind === "video" && currentFrames.length) {
-      displayVideoFrame(0);
+  isPlaying = false;
+
+  if (sourceVideo) {
+    sourceVideo.pause();
+  }
+
+  if (playBtn) {
+    playBtn.textContent = "▶ Play";
+  }
+}
+
+function startPlayback() {
+  if (!currentFrames.length) return;
+
+  stopPlayback();
+
+  if (currentFrameIndex >= currentFrames.length - 1) {
+    displayVideoFrame(0);
+  }
+
+  isPlaying = true;
+
+  if (sourceVideo) {
+    sourceVideo.currentTime = 0;
+    sourceVideo.muted = !audioToggle.checked;
+    sourceVideo.volume = 1;
+
+    sourceVideo.play().catch(error => {
+      log("Audio playback could not start: " + error.message);
+    });
+  }
+
+  if (playBtn) {
+    playBtn.textContent = "Ⅱ Pause";
+  }
+
+  const frameDelay = Math.max(
+    40,
+    (videoDuration * 1000) / currentFrames.length
+  );
+
+  animationTimer = setInterval(() => {
+    if (currentFrameIndex >= currentFrames.length - 1) {
+      stopPlayback();
       return;
     }
 
-    if (lastOutputKind === "image" && currentImageText) {
-      displayAscii(currentImageText);
-    }
-  }
-
+    displayVideoFrame(currentFrameIndex + 1);
+  }, frameDelay);
+}
   // ---------- CLEAR OUTPUT ----------
 
   function clearOutput() {
@@ -1693,7 +1703,13 @@
       togglePlayback
     );
   }
-
+if (audioToggle) {
+  audioToggle.addEventListener("change", () => {
+    if (sourceVideo) {
+      sourceVideo.muted = !audioToggle.checked;
+    }
+  });
+       }
   if (progress) {
     progress.addEventListener("input", () => {
       stopPlayback();
