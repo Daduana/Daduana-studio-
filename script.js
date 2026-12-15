@@ -1015,6 +1015,9 @@ stage.style.setProperty(
 
     if (asciiOutput) {
       asciiOutput.textContent = text;
+       requestAnimationFrame(() =>
+  fitAsciiPreview(text)
+);
       asciiOutput.classList.remove("hidden");
     }
 
@@ -1043,6 +1046,9 @@ stage.style.setProperty(
 
     if (asciiOutput) {
       asciiOutput.textContent = currentImageText;
+       requestAnimationFrame(() =>
+  fitAsciiPreview(currentImageText)
+);
       asciiOutput.classList.remove("hidden");
     }
 
@@ -1178,36 +1184,43 @@ stage.style.setProperty(
 
   // ---------- TEXT EXPORT ----------
 
-  
 function downloadFile(content, filename, type) {
   const blob = content instanceof Blob
     ? content
     : new Blob([content], { type });
 
+  if (!blob.size) {
+    setMessage(generationMessage, "File is empty.");
+    return;
+  }
+
   const url = URL.createObjectURL(blob);
+
+  generationMessage.replaceChildren();
+
+  const message = document.createElement("span");
+  message.textContent = "Your file is ready: ";
 
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  link.style.display = "none";
-  link.setAttribute("rel", "noopener");
+  link.textContent = "TAP HERE TO DOWNLOAD";
+  link.style.display = "inline-block";
+  link.style.padding = "10px";
+  link.style.color = "#45e6ff";
+  link.style.fontWeight = "900";
+  link.style.textDecoration = "underline";
 
-  document.body.appendChild(link);
-
-  try {
-    link.click();
-    setMessage(generationMessage, "Download started. Check Chrome Downloads.");
-  } catch (error) {
-    window.open(url, "_blank");
-    setMessage(generationMessage, "Opening file. Use Chrome's menu to save it.");
-  }
+  generationMessage.appendChild(message);
+  generationMessage.appendChild(link);
 
   setTimeout(() => {
-    link.remove();
     URL.revokeObjectURL(url);
-  }, 60000);
+  }, 600000);
 }
    
+  
+
 
   // ---------- PNG EXPORT ----------
 
@@ -1249,7 +1262,7 @@ function exportPNG() {
     }
 
     downloadFile(blob, "daduana-studio.png", "image/png");
-    setMessage(generationMessage, "PNG export ready.");
+    
   }, "image/png");
 }
    
@@ -1340,7 +1353,7 @@ async function exportVideo() {
     }
 
     downloadFile(blob, "daduana-studio.webm", mimeType);
-    setMessage(generationMessage, "Video export ready.");
+    
   };
 
   try {
@@ -1498,37 +1511,68 @@ async function exportVideo() {
 
   // ---------- FULLSCREEN ----------
 
-
 async function toggleFullscreen() {
   if (!stage) return;
 
-  const isFullscreen =
+  const nativeFullscreen =
     document.fullscreenElement ||
-    document.webkitFullscreenElement ||
-    document.body.classList.contains("stage-fullscreen-fallback");
+    document.webkitFullscreenElement;
 
-  if (isFullscreen) {
-    if (document.fullscreenElement && document.exitFullscreen) {
-      await document.exitFullscreen().catch(() => {});
-    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-      document.webkitExitFullscreen();
+  const fallbackActive =
+    document.body.classList.contains(
+      "stage-fullscreen-fallback"
+    );
+
+  if (nativeFullscreen || fallbackActive) {
+    try {
+      if (document.fullscreenElement &&
+          document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitFullscreenElement &&
+                 document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (error) {
+      console.warn("Fullscreen exit:", error);
     }
 
-    document.body.classList.remove("stage-fullscreen-fallback");
+    document.body.classList.remove(
+      "stage-fullscreen-fallback"
+    );
+
+    requestAnimationFrame(() =>
+      fitAsciiPreview(currentImageText)
+    );
+
     return;
   }
 
   try {
     if (stage.requestFullscreen) {
       await stage.requestFullscreen();
-      return;
-    }
-
-    if (stage.webkitRequestFullscreen) {
+    } else if (stage.webkitRequestFullscreen) {
       stage.webkitRequestFullscreen();
-      return;
     }
   } catch (error) {
+    console.warn("Native fullscreen unavailable:", error);
+  }
+
+  if (
+    !document.fullscreenElement &&
+    !document.webkitFullscreenElement
+  ) {
+    document.body.classList.add(
+      "stage-fullscreen-fallback"
+    );
+  }
+
+  requestAnimationFrame(() =>
+    fitAsciiPreview(currentImageText)
+  );
+}
+   
+
+
     // Use the CSS fallback below.
   }
 
@@ -1537,6 +1581,67 @@ async function toggleFullscreen() {
    
    
   
+function fitAsciiPreview(artwork) {
+  if (!stage || !asciiOutput || !artwork) return;
+
+  const lines = artwork.split("\n");
+
+  const longestLine = Math.max(
+    1,
+    ...lines.map(line => line.length)
+  );
+
+  const css = window.getComputedStyle(asciiOutput);
+
+  const horizontalPadding =
+    (parseFloat(css.paddingLeft) || 0) +
+    (parseFloat(css.paddingRight) || 0);
+
+  const verticalPadding =
+    (parseFloat(css.paddingTop) || 0) +
+    (parseFloat(css.paddingBottom) || 0);
+
+  const availableWidth = Math.max(
+    1,
+    stage.clientWidth - horizontalPadding - 8
+  );
+
+  const availableHeight = Math.max(
+    1,
+    stage.clientHeight - verticalPadding - 8
+  );
+
+  const widthSize =
+    availableWidth / (longestLine * 0.62);
+
+  const heightSize =
+    availableHeight / (lines.length * 1.05);
+
+  const fontSize = Math.max(
+    1,
+    Math.min(10, widthSize, heightSize)
+  );
+
+  asciiOutput.style.fontSize = fontSize + "px";
+}
+
+window.addEventListener("resize", () => {
+  if (currentImageText && asciiOutput &&
+      !asciiOutput.classList.contains("hidden")) {
+    requestAnimationFrame(() =>
+      fitAsciiPreview(currentImageText)
+    );
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (currentImageText) {
+    requestAnimationFrame(() =>
+      fitAsciiPreview(currentImageText)
+    );
+  }
+});
+     
   // ---------- ACCENT COLOR ----------
 
   function applyAccent(value) {
