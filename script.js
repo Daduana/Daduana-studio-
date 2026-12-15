@@ -1934,12 +1934,16 @@ if (audioToggle) {
     });
   }
 
-  if (closeAreebaWelcome) {
-    closeAreebaWelcome.addEventListener(
-      "click",
-      hideAreebaWelcome
-    );
-  }
+  document.addEventListener("click", (event) => {
+  const button = event.target.closest("#closeAreebaWelcome");
+
+  if (!button) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  hideAreebaWelcome();
+}, true);
 
   // ---------- INITIAL PAGE SETUP ----------
 
