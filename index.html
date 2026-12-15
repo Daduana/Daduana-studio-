@@ -13,187 +13,218 @@
 <canvas id="fxCanvas"></canvas>
 
 <!-- ACCESS PAGE -->
-<div id="gate" class="gate">
-  <div class="gate-card">
-    <div class="logo">♛</div>
+<section id="gate" class="gate">
+  <div class="gate-card glass">
+    <div class="gate-logo">♛</div>
     <p class="eyebrow">PRIVATE CREATIVE ACCESS</p>
     <h1>DADUANA <span>STUDIO</span></h1>
-    <p>Transform images and videos into living ASCII art.</p>
+    <p class="gate-subtitle">
+      Transform images and videos into living ASCII art.
+    </p>
 
-    <input
-      id="accessCode"
-      type="text"
-      placeholder="Enter access code or token"
-      autocomplete="off"
-    >
+    <div class="access-input">
+      <span>⌘</span>
+      <input
+        id="accessCode"
+        type="text"
+        placeholder="ENTER ACCESS CODE"
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
 
-    <button id="unlockBtn" class="primary">
-      ENTER STUDIO →
+    <button id="unlockBtn" class="primary-btn">
+      ENTER STUDIO <span>→</span>
     </button>
 
-    <p id="gateMessage"></p>
+    <p id="gateMessage" class="message"></p>
 
     <div class="free-notice">
-      ✦ ONE FREE IMAGE GENERATION ✦
+      <span>✦</span>
+      ONE FREE IMAGE GENERATION
+      <span>✦</span>
     </div>
 
-    <div class="store">
-      <h2>GET GENERATION TOKENS</h2>
-      <p>One token gives you 3 generations.</p>
-
-      <div class="packages">
-
-        <div class="package">
-          <h3>MINI</h3>
-          <strong>Rs. 199</strong>
-          <p>1 Token · 3 Generations</p>
-          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Mini%20package%20for%20Rs.%20199."
-             target="_blank" rel="noopener">
-            BUY MINI
-          </a>
-        </div>
-
-        <div class="package">
-          <h3>CREATOR</h3>
-          <strong>Rs. 499</strong>
-          <p>3 Tokens · 9 Generations</p>
-          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Creator%20package%20for%20Rs.%20499."
-             target="_blank" rel="noopener">
-            BUY CREATOR
-          </a>
-        </div>
-
-        <div class="package popular">
-          <span class="popular-label">MOST POPULAR</span>
-          <h3>PRO STUDIO</h3>
-          <strong>Rs. 699</strong>
-          <p>5 Tokens · 15 Generations</p>
-          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Pro%20Studio%20package%20for%20Rs.%20699."
-             target="_blank" rel="noopener">
-            BUY PRO
-          </a>
-        </div>
-
-        <div class="package">
-          <h3>ULTIMATE</h3>
-          <strong>Rs. 1,499</strong>
-          <p>10 Tokens · 30 Generations</p>
-          <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Ultimate%20package%20for%20Rs.%201499."
-             target="_blank" rel="noopener">
-            BUY ULTIMATE
-          </a>
-        </div>
-
-      </div>
-
-      <p class="store-contact">
-        Need help? WhatsApp: 03184493200
-      </p>
-    </div>
+    <p class="gate-footer">AUTHORISED ACCESS ONLY</p>
   </div>
-</div>
+</section>
 
-<!-- MAIN STUDIO -->
+<!-- MAIN DASHBOARD -->
 <main id="app" class="hidden">
 
-  <header>
-    <div class="brand">♛ <span>DADUANA <b>STUDIO</b></span></div>
-    <div class="status"><i></i> SYSTEM ONLINE</div>
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-symbol">♛</span>
+      <div>
+        <strong>DADUANA <span>STUDIO</span></strong>
+        <small>ASCII MEDIA LAB</small>
+      </div>
+    </div>
+
+    <div class="system-status">
+      <i></i> SYSTEM ONLINE
+    </div>
   </header>
 
-  <section class="intro">
-    <p>✦ DADUANA CREATIVE LAB ✦</p>
-    <h1>MEDIA INTO <span>ASCII.</span></h1>
-    <small>Every pixel has a character.</small>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">✦ DADUANA CREATIVE LAB ✦</p>
+      <h1>MEDIA INTO <span>ASCII.</span></h1>
+      <p>Every pixel has a character. Every frame tells a story.</p>
+    </div>
+    <div class="hero-tag">VERSION 2.0</div>
   </section>
 
-  <!-- ACCESS INFORMATION -->
-  <section class="access-strip panel">
-    <div>
+  <!-- ACCESS STATUS -->
+  <section class="access-strip glass">
+    <div class="access-stat">
       <small>ACCESS MODE</small>
       <strong id="accessLabel">GUEST</strong>
     </div>
-    <div>
+
+    <div class="access-stat">
       <small>GENERATION STATUS</small>
       <strong id="usageStatus">READY</strong>
     </div>
-    <div>
+
+    <div class="access-stat">
       <small>GENERATIONS LEFT</small>
       <strong id="remainingCount">1 FREE IMAGE</strong>
     </div>
+
+    <button id="changeAccessBtn" class="small-btn">
+      CHANGE ACCESS
+    </button>
   </section>
 
+  <!-- WORKSPACE -->
   <section class="workspace">
 
-    <!-- LEFT CONTROLS -->
-    <aside class="panel controls">
-      <h3>01 / MEDIA INPUT</h3>
+    <!-- LEFT PANEL -->
+    <aside class="panel controls glass">
+      <div class="panel-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h2>MEDIA INPUT</h2>
+          <small>Choose your source media</small>
+        </div>
+      </div>
 
       <div class="tabs">
-        <button class="tab active" data-kind="image">IMAGE</button>
-        <button class="tab" data-kind="video">VIDEO</button>
+        <button class="tab active" data-kind="image">
+          ▧ IMAGE
+        </button>
+        <button class="tab" data-kind="video">
+          ▷ VIDEO
+        </button>
       </div>
 
-      <label class="upload" for="mediaFile">
-        <strong>＋</strong>
-        <b>SELECT MEDIA</b>
+      <label class="upload-zone" for="mediaFile">
+        <span class="upload-icon">＋</span>
+        <strong>SELECT MEDIA</strong>
         <small id="fileTypes">PNG · JPG · WEBP</small>
+        <span class="upload-hint">Tap to browse your device</span>
       </label>
 
-      <input id="mediaFile" type="file" accept="image/*" hidden>
+      <input
+        id="mediaFile"
+        type="file"
+        accept="image/*"
+        hidden
+      >
 
-      <p id="fileInfo">No file selected</p>
+      <p id="fileInfo" class="file-info">No file selected</p>
 
-      <div class="divider"></div>
+      <div class="panel-divider"></div>
 
-      <h3>02 / RENDER ENGINE</h3>
-      <p class="description">
-        Automatic high-detail monochrome processing.
-      </p>
+      <div class="panel-heading">
+        <span class="section-number">02</span>
+        <div>
+          <h2>RENDER ENGINE</h2>
+          <small>Configure your artwork</small>
+        </div>
+      </div>
 
-      <button id="convertBtn" class="primary" disabled>
-        GENERATE ASCII
-      </button>
+      <div class="setting-row">
+        <label for="detailSelect">DETAIL LEVEL</label>
+        <select id="detailSelect">
+          <option value="100">Balanced</option>
+          <option value="140" selected>High detail</option>
+          <option value="180">Ultra detail</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="contrastRange">CONTRAST</label>
+        <input id="contrastRange" type="range"
+          min="0.7" max="1.8" step="0.1" value="1.2">
+      </div>
+
+      <div class="setting-row">
+        <label for="brightnessRange">BRIGHTNESS</label>
+        <input id="brightnessRange" type="range"
+          min="-50" max="50" step="5" value="0">
+      </div>
 
       <div class="engine-info">
-        <span>IMAGE MODE</span><b>GRAYSCALE</b>
-        <span>DETAIL ENGINE</span><b>HIGH</b>
-        <span>RENDER STYLE</span><b>PROGRESSIVE</b>
+        <span>IMAGE FORMAT</span><b>16:10 LANDSCAPE</b>
+        <span>RENDER MODE</span><b>PROGRESSIVE</b>
+        <span>CHARACTER SET</span><b>HIGH DETAIL</b>
       </div>
+
+      <button id="convertBtn" class="primary-btn full-btn" disabled>
+        GENERATE ASCII →
+      </button>
+
+      <p id="generationMessage" class="generation-message"></p>
     </aside>
 
-    <!-- CENTRAL PREVIEW -->
-    <section class="panel viewer">
+    <!-- CENTER PREVIEW -->
+    <section class="panel viewer glass">
 
       <div class="viewer-head">
-        <div><i></i> LIVE PREVIEW</div>
-        <button id="fullscreenBtn">⛶</button>
+        <div>
+          <span class="live-dot"></span>
+          <strong>LIVE PREVIEW</strong>
+        </div>
+        <button id="fullscreenBtn" class="icon-btn"
+          title="Fullscreen">⛶</button>
       </div>
 
       <div id="stage">
 
         <div id="placeholder">
-          <strong>⟡</strong>
-          <b>KAKASHI — STUDIO MASCOT</b>
-          <small>Upload media to begin.</small>
-          <pre id="kakashiPortrait"></pre>
+          <div class="placeholder-symbol">⟡</div>
+          <h3>READY TO CREATE</h3>
+          <p>Your artwork will appear here.</p>
+
+          <div class="kakashi-showcase">
+            <div class="showcase-label">STUDIO MASCOT</div>
+            <pre id="kakashiPortrait"></pre>
+            <div class="showcase-name">KAKASHI HATAKE</div>
+            <small>THE COPY NINJA</small>
+          </div>
         </div>
 
         <pre id="asciiOutput"></pre>
+        <canvas id="renderCanvas" hidden></canvas>
       </div>
 
+      <!-- VIDEO PLAYBACK -->
       <div class="playback">
         <button id="playBtn" disabled>▶</button>
         <div class="track">
-          <div id="progress"></div>
+          <input id="progress" type="range"
+            min="0" max="100" value="0" disabled>
         </div>
         <span id="timeLabel">00:00</span>
-        <label>
+        <label class="audio-control">
           <input id="audioToggle" type="checkbox" checked>
           AUDIO
         </label>
       </div>
 
+      <!-- EXPORT ACTIONS -->
       <div class="actions">
         <button id="restartBtn" disabled>↻ RESTART</button>
         <button id="clearBtn">CLEAR</button>
@@ -204,43 +235,63 @@
 
     </section>
 
-    <!-- RIGHT OUTPUT -->
-    <aside class="panel output-panel">
+    <!-- RIGHT PANEL -->
+    <aside class="panel output-panel glass">
 
-      <h3>03 / OUTPUT</h3>
+      <div class="panel-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2>OUTPUT</h2>
+          <small>Export your creation</small>
+        </div>
+      </div>
 
       <div class="info-card">
-        <span>▧</span>
-        <b>IMAGE EXPORT</b>
-        <small>Save your ASCII artwork.</small>
+        <span class="info-icon">▧</span>
+        <strong>IMAGE EXPORT</strong>
+        <small>Save your ASCII artwork as an image.</small>
         <button id="exportImageBtn" disabled>
-          EXPORT IMAGE
+          EXPORT IMAGE →
         </button>
       </div>
 
       <div class="info-card">
-        <span>▷</span>
-        <b>VIDEO EXPORT</b>
-        <small>Record your animated artwork.</small>
+        <span class="info-icon">▷</span>
+        <strong>VIDEO EXPORT</strong>
+        <small>Export your animated ASCII video.</small>
         <button id="exportVideoBtn" disabled>
-          EXPORT VIDEO
+          EXPORT VIDEO →
         </button>
       </div>
 
-      <div class="engine-info">
-        <span>ACCESS</span><b id="accessType">STANDARD</b>
-        <span>STATUS</span><b id="outputStatus">READY</b>
+      <div class="engine-info output-info">
+        <span>ACCESS TYPE</span>
+        <b id="accessType">STANDARD</b>
+        <span>OUTPUT STATUS</span>
+        <b id="outputStatus">READY</b>
+      </div>
+
+      <!-- ADMIN COLOUR SETTINGS -->
+      <div id="adminControls" class="admin-controls hidden">
+        <h3>ADMIN COLOUR SETTINGS</h3>
+        <label for="adminAccent">ACCENT COLOUR</label>
+        <input id="adminAccent" type="color" value="#a855f7">
+        <button id="resetAccentBtn" class="small-btn">
+          RESET COLOUR
+        </button>
       </div>
 
     </aside>
-
   </section>
 
-  <!-- LIVE PROCESSING PANEL -->
-  <section class="code-panel panel">
+  <!-- LIVE ENGINE -->
+  <section class="code-panel glass">
     <div class="code-title">
-      <i></i> LIVE RENDER ACTIVITY
-      <span id="engineStatus">STANDBY</span>
+      <div>
+        <span class="live-dot"></span>
+        LIVE RENDER ACTIVITY
+      </div>
+      <strong id="engineStatus">STANDBY</strong>
     </div>
 
     <div class="engine-progress">
@@ -251,21 +302,89 @@
 [WAITING] Select an image or video to begin.</pre>
   </section>
 
+  <!-- TOKEN SHOP INSIDE DASHBOARD -->
+  <section id="tokenShop" class="shop-section glass">
+    <div class="shop-heading">
+      <div>
+        <p class="eyebrow">KEEP CREATING</p>
+        <h2>TOKEN <span>SHOP</span></h2>
+        <p>One token unlocks three successful generations.</p>
+      </div>
+      <span class="shop-icon">✦</span>
+    </div>
+
+    <div class="packages">
+
+      <article class="package">
+        <span class="package-label">STARTER</span>
+        <h3>MINI</h3>
+        <strong class="price">Rs. 199</strong>
+        <p>1 Token</p>
+        <p>3 Generations</p>
+        <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Mini%20package%20for%20Rs.%20199."
+          target="_blank" rel="noopener">GET MINI →</a>
+      </article>
+
+      <article class="package">
+        <span class="package-label">CREATOR</span>
+        <h3>CREATOR</h3>
+        <strong class="price">Rs. 499</strong>
+        <p>3 Tokens</p>
+        <p>9 Generations</p>
+        <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Creator%20package%20for%20Rs.%20499."
+          target="_blank" rel="noopener">GET CREATOR →</a>
+      </article>
+
+      <article class="package popular">
+        <span class="popular-label">MOST POPULAR</span>
+        <span class="package-label">PRO CREATOR</span>
+        <h3>PRO STUDIO</h3>
+        <strong class="price">Rs. 699</strong>
+        <p>5 Tokens</p>
+        <p>15 Generations</p>
+        <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Pro%20Studio%20package%20for%20Rs.%20699."
+          target="_blank" rel="noopener">GET PRO →</a>
+      </article>
+
+      <article class="package">
+        <span class="package-label">MAXIMUM</span>
+        <h3>ULTIMATE</h3>
+        <strong class="price">Rs. 1,499</strong>
+        <p>10 Tokens</p>
+        <p>30 Generations</p>
+        <a href="https://wa.me/923184493200?text=Hello%2C%20I%20want%20the%20Ultimate%20package%20for%20Rs.%201499."
+          target="_blank" rel="noopener">GET ULTIMATE →</a>
+      </article>
+
+    </div>
+
+    <p class="shop-contact">
+      Need help? WhatsApp: <strong>03184493200</strong>
+    </p>
+    <p class="shop-note">
+      Token activation is handled manually after purchase.
+    </p>
+  </section>
+
   <footer>
-    MADE WITH ♥ FOR DADUANA · CREATED BY TALAL HUSSAIN
+    MADE WITH ♥ FOR DADUANA
+    <span> · CREATED BY TALAL HUSSAIN</span>
   </footer>
 
 </main>
 
 <!-- AREEBA SECRET WELCOME -->
 <div id="areebaWelcome" class="hidden">
-  <div class="areeba-card">
+  <div class="areeba-card glass">
     <div class="areeba-heart">♥</div>
     <p class="eyebrow">A SPECIAL VISITOR HAS ARRIVED</p>
     <h1>WELCOME,<br><span>AREEBA</span> ❤️</h1>
     <p>The whole studio was waiting for you.</p>
-    <div class="areeba-signature">You have your own special place here.</div>
-    <button id="closeAreebaWelcome" class="primary">
+    <div class="areeba-badge">✦ AREEBA MODE ✦</div>
+    <p class="areeba-signature">
+      You have your own special place here.
+    </p>
+    <button id="closeAreebaWelcome" class="primary-btn">
       ENTER YOUR STUDIO ✨
     </button>
   </div>
@@ -275,5 +394,5 @@
 
 <script src="script.js"></script>
 </body>
-      </html>
-    
+                       </html>
+  
