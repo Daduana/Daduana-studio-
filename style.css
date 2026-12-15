@@ -1646,3 +1646,23 @@ body.stage-fullscreen-fallback #stage {
 
   background: #07050f !important;
 }
+/* EXPORT DOWNLOAD MESSAGE */
+.export-message {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  color: #ffffff;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.export-message:empty {
+  display: none;
+}
+
+.export-message a {
+  color: #45e6ff !important;
+  font-weight: 900;
+  text-decoration: underline;
+  cursor: pointer;
+}
