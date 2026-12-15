@@ -1879,17 +1879,41 @@ if (audioToggle) {
     });
   }
 
+  
   if (restartBtn) {
-    restartBtn.addEventListener("click", restartOutput);
+    restartBtn.addEventListener("click", () => {
+      stopPlayback();
+
+      if (lastOutputKind === "video" && currentFrames.length) {
+        displayVideoFrame(0);
+      } else if (lastOutputKind === "image" && currentImageText) {
+        displayAscii(currentImageText);
+      }
+    });
   }
 
   if (clearBtn) {
     clearBtn.addEventListener("click", clearOutput);
   }
 
-  if (saveTxtBtn) {
-    saveTxtBtn.addEventListener("click", exportText);
+  // TXT download intentionally removed.
+
+  if (savePngBtn) {
+    savePngBtn.addEventListener("click", exportPNG);
   }
+
+  if (exportImageBtn) {
+    exportImageBtn.addEventListener("click", exportPNG);
+  }
+
+  if (saveVideoBtn) {
+    saveVideoBtn.addEventListener("click", exportVideo);
+  }
+
+  if (exportVideoBtn) {
+    exportVideoBtn.addEventListener("click", exportVideo);
+  }
+
 
   if (savePngBtn) {
     savePngBtn.addEventListener("click", exportPNG);
