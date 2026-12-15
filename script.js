@@ -1,4 +1,3 @@
-
 /* =========================================
    DADUANA STUDIO
    COMPLETE JAVASCRIPT — PART 1 OF 3
@@ -128,7 +127,9 @@
 
   function readJSON(key, fallback) {
     try {
-      return JSON.parse(readStorage(key, JSON.stringify(fallback)));
+      return JSON.parse(
+        readStorage(key, JSON.stringify(fallback))
+      );
     } catch (error) {
       return fallback;
     }
@@ -160,8 +161,12 @@
 
   function setMessage(element, message, color) {
     if (!element) return;
+
     element.textContent = message;
-    if (color) element.style.color = color;
+
+    if (color) {
+      element.style.color = color;
+    }
   }
 
   function log(message) {
@@ -177,7 +182,10 @@
   }
 
   function setEngineProgress(value, status) {
-    const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
+    const safeValue = Math.max(
+      0,
+      Math.min(100, Number(value) || 0)
+    );
 
     if (engineProgress) {
       engineProgress.style.width = safeValue + "%";
@@ -256,7 +264,10 @@
     }
 
     if (adminControls) {
-      adminControls.classList.toggle("hidden", activeMode !== "admin");
+      adminControls.classList.toggle(
+        "hidden",
+        activeMode !== "admin"
+      );
     }
   }
 
@@ -282,6 +293,7 @@
     if (gate) gate.classList.remove("hidden");
 
     setMessage(gateMessage, "");
+
     if (accessCode) {
       accessCode.value = "";
       accessCode.focus();
@@ -294,7 +306,10 @@
 
   function activateToken(code) {
     if (usedCodes.includes(code)) {
-      setMessage(gateMessage, "This token code has already been used.");
+      setMessage(
+        gateMessage,
+        "This token code has already been used."
+      );
       return false;
     }
 
@@ -314,7 +329,6 @@
 
   function restoreTokenAccess() {
     if (!activeToken) return false;
-
     if (!usedCodes.includes(activeToken)) return false;
 
     const balance = Number(tokenBalances[activeToken]);
@@ -347,7 +361,9 @@
   }
 
   function unlockAccess() {
-    const code = normalizeCode(accessCode ? accessCode.value : "");
+    const code = normalizeCode(
+      accessCode ? accessCode.value : ""
+    );
 
     setMessage(gateMessage, "");
 
@@ -384,7 +400,10 @@
       return;
     }
 
-    setMessage(gateMessage, "Invalid code. Please check and try again.");
+    setMessage(
+      gateMessage,
+      "Invalid code. Please check and try again."
+    );
   }
 
   /* =======================================
@@ -406,7 +425,10 @@
       }
 
       if (freeUsed) {
-        setMessage(generationMessage, "Your free generation has been used.");
+        setMessage(
+          generationMessage,
+          "Your free generation has been used."
+        );
         return false;
       }
 
@@ -415,14 +437,21 @@
 
     if (activeMode === "token") {
       if (remainingTokens <= 0) {
-        setMessage(generationMessage, "This token has no generations remaining.");
+        setMessage(
+          generationMessage,
+          "This token has no generations remaining."
+        );
         return false;
       }
 
       return true;
     }
 
-    setMessage(generationMessage, "Please unlock access first.");
+    setMessage(
+      generationMessage,
+      "Please unlock access first."
+    );
+
     return false;
   }
 
@@ -435,6 +464,7 @@
     if (activeMode === "free") {
       freeUsed = true;
       writeStorage(STORAGE.freeUsed, "true");
+
     } else if (activeMode === "token") {
       remainingTokens = Math.max(0, remainingTokens - 1);
 
@@ -460,10 +490,12 @@
         40,
         Math.min(220, Number(detailSelect?.value) || 140)
       ),
+
       contrast: Math.max(
         0.5,
         Math.min(2, Number(contrastRange?.value) || 1.2)
       ),
+
       brightness: Math.max(
         -100,
         Math.min(100, Number(brightnessRange?.value) || 0)
@@ -506,8 +538,15 @@
 
       if (!valid) {
         selectedFile = null;
-        if (mediaFile) mediaFile.value = "";
-        setMessage(fileInfo, "Choose a file for the selected mode.");
+
+        if (mediaFile) {
+          mediaFile.value = "";
+        }
+
+        setMessage(
+          fileInfo,
+          "Choose a file for the selected mode."
+        );
       }
     }
   }
@@ -536,616 +575,1211 @@
      IMAGE PROCESSING, VIDEO ENGINE,
      PLAYBACK AND EXPORTS
   ======================================= */
+   /* =========================================
+     DADUANA STUDIO
+     COMPLETE JAVASCRIPT — PART 2 OF 3
+     IMAGE PROCESSING + VIDEO ENGINE
+  ========================================= */
 
-/* =========================================
-   DADUANA STUDIO
-   JAVASCRIPT — PART 2 OF 3
-========================================= */
+  // ---------- ASCII CHARACTER SET ----------
 
-/* =======================================
-   IMAGE LOADING
-======================================= */
+  const ASCII_CHARS =
+    "@%#*+=-:. ";
 
-function loadImageFile(file) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    const url = URL.createObjectURL(file);
+  // ---------- CANVAS CREATION ----------
 
-    image.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(image);
-    };
+  function createProcessingCanvas(width, height) {
+    const canvas = document.createElement("canvas");
 
-    image.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Could not read this image."));
-    };
+    canvas.width = Math.max(1, Math.floor(width));
+    canvas.height = Math.max(1, Math.floor(height));
 
-    image.src = url;
-  });
-}
-
-/* =======================================
-   IMAGE TO ASCII CONVERSION
-======================================= */
-
-const ASCII_CHARS =
-  " .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
-
-function pixelToCharacter(value) {
-  const index = Math.floor(
-    (value / 255) * (ASCII_CHARS.length - 1)
-  );
-
-  return ASCII_CHARS[
-    Math.max(0, Math.min(ASCII_CHARS.length - 1, index))
-  ];
-}
-
-function createAsciiCanvas(image, settings) {
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d", {
-    willReadFrequently: true
-  });
-
-  if (!context) {
-    throw new Error("Canvas processing is unavailable.");
+    return canvas;
   }
 
-  const columns = settings.width;
-  const aspect = image.height / image.width;
+  // ---------- PIXEL TO ASCII ----------
 
-  // Compensates for the height of monospace characters.
-  const rows = Math.max(
-    1,
-    Math.round(columns * aspect * 0.52)
-  );
+  function pixelToCharacter(r, g, b, settings) {
+    let brightness =
+      (0.299 * r) +
+      (0.587 * g) +
+      (0.114 * b);
 
-  canvas.width = columns;
-  canvas.height = rows;
+    brightness += settings.brightness * 2.55;
 
-  context.drawImage(image, 0, 0, columns, rows);
+    brightness = (
+      (brightness - 128) * settings.contrast
+    ) + 128;
 
-  const imageData = context.getImageData(
-    0, 0, columns, rows
-  );
+    brightness = Math.max(0, Math.min(255, brightness));
 
-  const pixels = imageData.data;
-  const lines = [];
-
-  for (let y = 0; y < rows; y++) {
-    let line = "";
-
-    for (let x = 0; x < columns; x++) {
-      const index = (y * columns + x) * 4;
-
-      const red = pixels[index];
-      const green = pixels[index + 1];
-      const blue = pixels[index + 2];
-
-      let grey =
-        red * 0.299 +
-        green * 0.587 +
-        blue * 0.114;
-
-      grey = (grey - 128) * settings.contrast + 128;
-      grey += settings.brightness;
-
-      grey = Math.max(0, Math.min(255, grey));
-
-      line += pixelToCharacter(grey);
-    }
-
-    lines.push(line);
-  }
-
-  return {
-    text: lines.join("\n"),
-    width: columns,
-    height: rows
-  };
-}
-
-/* =======================================
-   DISPLAY ASCII OUTPUT
-======================================= */
-
-function displayAscii(text) {
-  currentImageText = text;
-
-  if (placeholder) {
-    placeholder.style.display = "none";
-  }
-
-  if (kakashiPortrait) {
-    kakashiPortrait.style.display = "none";
-  }
-
-  if (asciiOutput) {
-    asciiOutput.textContent = text;
-    asciiOutput.style.display = "block";
-    asciiOutput.scrollTop = 0;
-    asciiOutput.scrollLeft = 0;
-  }
-
-  if (outputStatus) {
-    outputStatus.textContent = "ASCII output ready";
-  }
-
-  lastOutputKind = "image";
-
-  if (progress) {
-    progress.value = 0;
-  }
-
-  if (timeLabel) {
-    timeLabel.textContent = "00:00";
-  }
-
-  if (playBtn) {
-    playBtn.textContent = "▶";
-  }
-}
-
-/* =======================================
-   IMAGE GENERATION
-======================================= */
-
-async function generateImage(file) {
-  if (!file) {
-    throw new Error("Please select an image first.");
-  }
-
-  const settings = getSettings();
-
-  log("Loading image...");
-  setEngineProgress(10, "LOADING");
-
-  const image = await loadImageFile(file);
-
-  log("Image loaded successfully.");
-  setEngineProgress(30, "PROCESSING");
-
-  await wait(100);
-
-  log("Calculating image brightness and contrast.");
-
-  const result = createAsciiCanvas(image, settings);
-
-  setEngineProgress(75, "RENDERING");
-
-  await wait(100);
-
-  displayAscii(result.text);
-
-  log(
-    "ASCII conversion complete: " +
-    result.width + " columns × " +
-    result.height + " rows."
-  );
-
-  setEngineProgress(100, "COMPLETE");
-
-  return result;
-}
-
-/* =======================================
-   VIDEO LOADING
-======================================= */
-
-function waitForVideo(video) {
-  return new Promise((resolve, reject) => {
-    if (video.readyState >= 2) {
-      resolve();
-      return;
-    }
-
-    const onReady = () => {
-      cleanup();
-      resolve();
-    };
-
-    const onError = () => {
-      cleanup();
-      reject(new Error("The video could not be loaded."));
-    };
-
-    const cleanup = () => {
-      video.removeEventListener("loadeddata", onReady);
-      video.removeEventListener("error", onError);
-    };
-
-    video.addEventListener("loadeddata", onReady, {
-      once: true
-    });
-
-    video.addEventListener("error", onError, {
-      once: true
-    });
-  });
-}
-
-function seekVideo(video, time) {
-  return new Promise((resolve, reject) => {
-    const onSeeked = () => {
-      cleanup();
-      resolve();
-    };
-
-    const onError = () => {
-      cleanup();
-      reject(new Error("Could not read a video frame."));
-    };
-
-    const cleanup = () => {
-      video.removeEventListener("seeked", onSeeked);
-      video.removeEventListener("error", onError);
-    };
-
-    video.addEventListener("seeked", onSeeked, {
-      once: true
-    });
-
-    video.addEventListener("error", onError, {
-      once: true
-    });
-
-    try {
-      video.currentTime = time;
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
-  });
-}
-
-/* =======================================
-   VIDEO FRAME CONVERSION
-======================================= */
-
-function videoFrameToAscii(video, settings) {
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d", {
-    willReadFrequently: true
-  });
-
-  if (!context) {
-    throw new Error("Video frame processing is unavailable.");
-  }
-
-  const columns = settings.width;
-
-  const aspect = video.videoHeight / video.videoWidth;
-
-  const rows = Math.max(
-    1,
-    Math.round(columns * aspect * 0.52)
-  );
-
-  canvas.width = columns;
-  canvas.height = rows;
-
-  context.drawImage(video, 0, 0, columns, rows);
-
-  const pixels = context.getImageData(
-    0, 0, columns, rows
-  ).data;
-
-  const lines = [];
-
-  for (let y = 0; y < rows; y++) {
-    let line = "";
-
-    for (let x = 0; x < columns; x++) {
-      const index = (y * columns + x) * 4;
-
-      const red = pixels[index];
-      const green = pixels[index + 1];
-      const blue = pixels[index + 2];
-
-      let grey =
-        red * 0.299 +
-        green * 0.587 +
-        blue * 0.114;
-
-      grey = (grey - 128) * settings.contrast + 128;
-      grey += settings.brightness;
-
-      grey = Math.max(0, Math.min(255, grey));
-
-      line += pixelToCharacter(grey);
-    }
-
-    lines.push(line);
-  }
-
-  return lines.join("\n");
-}
-
-/* =======================================
-   VIDEO GENERATION
-======================================= */
-
-async function generateVideo(file) {
-  if (!file) {
-    throw new Error("Please select a video first.");
-  }
-
-  if (!sourceVideo) {
-    throw new Error("Video processing element is missing.");
-  }
-
-  stopPlayback();
-
-  currentFrames = [];
-  currentFrameIndex = 0;
-
-  const url = URL.createObjectURL(file);
-
-  sourceVideo.pause();
-  sourceVideo.removeAttribute("src");
-  sourceVideo.load();
-
-  sourceVideo.muted = true;
-  sourceVideo.playsInline = true;
-  sourceVideo.src = url;
-
-  try {
-    log("Loading video source...");
-    setEngineProgress(5, "LOADING");
-
-    await waitForVideo(sourceVideo);
-
-    const duration = sourceVideo.duration;
-
-    if (!Number.isFinite(duration) || duration <= 0) {
-      throw new Error("This video has an invalid duration.");
-    }
-
-    videoDuration = duration;
-
-    const settings = getSettings();
-
-    // Keep processing reasonable on mobile devices.
-    const frameRate = 3;
-    const maxFrames = 60;
-
-    const frameCount = Math.min(
-      maxFrames,
-      Math.max(2, Math.ceil(duration * frameRate))
+    const index = Math.floor(
+      (brightness / 255) * (ASCII_CHARS.length - 1)
     );
 
-    log("Video loaded: " + formatTime(duration));
-    log("Preparing " + frameCount + " frames.");
+    return ASCII_CHARS[
+      ASCII_CHARS.length - 1 - index
+    ];
+  }
 
-    for (let i = 0; i < frameCount; i++) {
-      const time = Math.min(
-        duration - 0.01,
-        i / frameRate
-      );
+  // ---------- IMAGE TO ASCII ----------
 
-      await seekVideo(sourceVideo, Math.max(0, time));
+  function canvasToAscii(canvas, settings) {
+    const context = canvas.getContext("2d", {
+      willReadFrequently: true
+    });
 
-      const frameText = videoFrameToAscii(
-        sourceVideo,
-        settings
-      );
+    if (!context) {
+      throw new Error("Could not read image pixels.");
+    }
 
-      currentFrames.push(frameText);
+    const imageData = context.getImageData(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
 
-      const percentage = 10 +
-        Math.round(((i + 1) / frameCount) * 80);
+    const pixels = imageData.data;
+    const output = [];
 
-      setEngineProgress(
-        percentage,
-        "FRAME " + (i + 1) + "/" + frameCount
-      );
+    for (let y = 0; y < canvas.height; y++) {
+      let line = "";
 
-      if ((i + 1) % 10 === 0 || i + 1 === frameCount) {
-        log(
-          "Processed frame " +
-          (i + 1) + " of " + frameCount
+      for (let x = 0; x < canvas.width; x++) {
+        const index = (
+          (y * canvas.width) + x
+        ) * 4;
+
+        const r = pixels[index];
+        const g = pixels[index + 1];
+        const b = pixels[index + 2];
+
+        line += pixelToCharacter(
+          r,
+          g,
+          b,
+          settings
         );
       }
 
-      await wait(0);
+      output.push(line);
     }
 
-    if (!currentFrames.length) {
-      throw new Error("No video frames were generated.");
-    }
-
-    currentFrameIndex = 0;
-
-    displayVideoFrame(0);
-
-    lastOutputKind = "video";
-
-    if (progress) {
-      progress.min = 0;
-      progress.max = currentFrames.length - 1;
-      progress.value = 0;
-    }
-
-    if (timeLabel) {
-      timeLabel.textContent =
-        "00:00 / " + formatTime(duration);
-    }
-
-    if (outputStatus) {
-      outputStatus.textContent =
-        currentFrames.length + " ASCII video frames ready";
-    }
-
-    log("Video conversion completed successfully.");
-    setEngineProgress(100, "COMPLETE");
-
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-/* =======================================
-   VIDEO FRAME DISPLAY
-======================================= */
-
-function displayVideoFrame(index) {
-  if (!currentFrames.length) return;
-
-  currentFrameIndex = Math.max(
-    0,
-    Math.min(currentFrames.length - 1, index)
-  );
-
-  displayAscii(currentFrames[currentFrameIndex]);
-
-  lastOutputKind = "video";
-
-  if (progress) {
-    progress.value = currentFrameIndex;
+    return output.join("\n");
   }
 
-  if (timeLabel) {
-    const currentTime =
-      currentFrameIndex / 3;
+  // ---------- IMAGE RESIZING ----------
 
-    timeLabel.textContent =
-      formatTime(currentTime) +
-      " / " +
-      formatTime(videoDuration);
-  }
-}
+  function imageToAscii(image) {
+    const settings = getSettings();
 
-/* =======================================
-   VIDEO PLAYBACK
-======================================= */
+    const outputWidth = settings.width;
 
-function stopPlayback() {
-  if (animationTimer !== null) {
-    clearInterval(animationTimer);
-    animationTimer = null;
-  }
+    const ratio = image.height / image.width;
 
-  isPlaying = false;
-
-  if (playBtn) {
-    playBtn.textContent = "▶";
-  }
-}
-
-function playAnimation() {
-  if (!currentFrames.length) {
-    setMessage(
-      generationMessage,
-      "Generate a video first to use playback."
-    );
-    return;
-  }
-
-  if (isPlaying) {
-    stopPlayback();
-    return;
-  }
-
-  if (currentFrameIndex >= currentFrames.length - 1) {
-    currentFrameIndex = 0;
-  }
-
-  isPlaying = true;
-
-  if (playBtn) {
-    playBtn.textContent = "Ⅱ";
-  }
-
-  animationTimer = setInterval(() => {
-    if (currentFrameIndex >= currentFrames.length - 1) {
-      stopPlayback();
-      return;
-    }
-
-    displayVideoFrame(currentFrameIndex + 1);
-  }, 1000 / 3);
-}
-
-/* =======================================
-   PART 3 CONTINUES:
-   EXPORTS, ADMIN COLOR SETTINGS,
-   FIREWORKS, EVENTS AND INITIALIZATION
-======================================= */
- /* DADUANA STUDIO
-   JAVASCRIPT — PART 3 OF 3
-*/
-
-  // ---------- DOWNLOAD HELPERS ----------
-
-  function downloadBlob(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-
-  function getExportText() {
-    if (lastOutputKind === "video" && currentFrames.length) {
-      return currentFrames[currentFrameIndex] || currentFrames[0];
-    }
-    return currentImageText || "";
-  }
-
-  function exportText() {
-    const output = getExportText();
-    if (!output) {
-      showMessage(generationMessage, "Generate something before exporting.", "error");
-      return;
-    }
-
-    downloadBlob(
-      new Blob([output], { type: "text/plain;charset=utf-8" }),
-      "daduana-studio.txt"
-    );
-  }
-
-  // ---------- 16:10 CANVAS RENDERING ----------
-
-  function renderTextToCanvas(ctx, text, width, height) {
-    ctx.fillStyle = "#080812";
-    ctx.fillRect(0, 0, width, height);
-
-    const lines = String(text || "").split("\n");
-    if (!lines.length) return;
-
-    const longest = Math.max(1, ...lines.map(line => line.length));
-    const fontSize = Math.max(
-      5,
-      Math.min(
-        24,
-        (width * 0.92) / (longest * 0.62),
-        (height * 0.88) / (lines.length * 1.25)
-      )
+    // Compensates for the shape of text characters.
+    const outputHeight = Math.max(
+      1,
+      Math.floor(outputWidth * ratio * 0.5)
     );
 
-    ctx.font = `${fontSize}px monospace`;
-    ctx.textBaseline = "top";
-    ctx.fillStyle = "#e9e5ff";
+    const canvas = createProcessingCanvas(
+      outputWidth,
+      outputHeight
+    );
 
-    const lineHeight = fontSize * 1.25;
-    const totalHeight = lines.length * lineHeight;
-    const startY = Math.max(10, (height - totalHeight) / 2);
+    const context = canvas.getContext("2d", {
+      willReadFrequently: true
+    });
 
-    lines.forEach((line, index) => {
-      const lineWidth = ctx.measureText(line).width;
-      const x = Math.max(10, (width - lineWidth) / 2);
-      ctx.fillText(line, x, startY + index * lineHeight);
+    context.drawImage(
+      image,
+      0,
+      0,
+      outputWidth,
+      outputHeight
+    );
+
+    return canvasToAscii(canvas, settings);
+  }
+
+  // ---------- IMAGE GENERATION ----------
+
+  async function generateImage(file) {
+    if (!file || !file.type.startsWith("image/")) {
+      throw new Error("Please select a valid image.");
+    }
+
+    const objectURL = URL.createObjectURL(file);
+
+    try {
+      const image = new Image();
+
+      image.decoding = "async";
+
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(
+          new Error("The image could not be opened.")
+        );
+
+        image.src = objectURL;
+      });
+
+      if (!image.naturalWidth || !image.naturalHeight) {
+        throw new Error("The selected image is empty.");
+      }
+
+      setEngineProgress(20, "Loading image...");
+      log("Image loaded successfully.");
+
+      await wait(80);
+
+      setEngineProgress(45, "Processing pixels...");
+
+      const result = imageToAscii(image);
+
+      await wait(80);
+
+      setEngineProgress(85, "Building ASCII output...");
+
+      currentFrames = [];
+      currentFrameIndex = 0;
+      videoDuration = 0;
+
+      displayAscii(result);
+
+      setEngineProgress(100, "Image generation complete.");
+
+      log("Image converted into ASCII successfully.");
+
+      return result;
+
+    } finally {
+      URL.revokeObjectURL(objectURL);
+    }
+  }
+
+  // ---------- VIDEO FRAME CAPTURE ----------
+
+  function waitForVideoEvent(video, eventName) {
+    return new Promise((resolve, reject) => {
+      const onReady = () => {
+        cleanup();
+        resolve();
+      };
+
+      const onError = () => {
+        cleanup();
+        reject(new Error("Could not load the video."));
+      };
+
+      const cleanup = () => {
+        video.removeEventListener(eventName, onReady);
+        video.removeEventListener("error", onError);
+      };
+
+      video.addEventListener(eventName, onReady, {
+        once: true
+      });
+
+      video.addEventListener("error", onError, {
+        once: true
+      });
     });
   }
 
-  function exportPNG() {
-    const output = getExportText();
-      
-   
+  async function seekVideo(video, time) {
+    const safeTime = Math.max(
+      0,
+      Math.min(
+        time,
+        Math.max(0, video.duration - 0.05)
+      )
+    );
 
-  
+    if (Math.abs(video.currentTime - safeTime) < 0.01) {
+      return;
+    }
+
+    const seekPromise = waitForVideoEvent(
+      video,
+      "seeked"
+    );
+
+    video.currentTime = safeTime;
+
+    await seekPromise;
+  }
+
+  // ---------- VIDEO TO ASCII ----------
+
+  async function generateVideo(file) {
+    if (!file || !file.type.startsWith("video/")) {
+      throw new Error("Please select a valid video.");
+    }
+
+    if (!sourceVideo) {
+      throw new Error("Video processing element is missing.");
+    }
+
+    stopPlayback();
+
+    const objectURL = URL.createObjectURL(file);
+
+    sourceVideo.pause();
+    sourceVideo.src = objectURL;
+    sourceVideo.muted = true;
+    sourceVideo.playsInline = true;
+    sourceVideo.preload = "auto";
+
+    try {
+      if (sourceVideo.readyState < 1) {
+        const metadataPromise = waitForVideoEvent(
+          sourceVideo,
+          "loadedmetadata"
+        );
+
+        sourceVideo.load();
+
+        await metadataPromise;
+      }
+
+      const duration = sourceVideo.duration;
+
+      if (!Number.isFinite(duration) || duration <= 0) {
+        throw new Error("This video has an unsupported duration.");
+      }
+
+      if (
+        !sourceVideo.videoWidth ||
+        !sourceVideo.videoHeight
+      ) {
+        throw new Error("Could not read the video dimensions.");
+      }
+
+      videoDuration = duration;
+
+      const settings = getSettings();
+
+      const outputWidth = settings.width;
+
+      const ratio =
+        sourceVideo.videoHeight /
+        sourceVideo.videoWidth;
+
+      const outputHeight = Math.max(
+        1,
+        Math.floor(outputWidth * ratio * 0.5)
+      );
+
+      const canvas = createProcessingCanvas(
+        outputWidth,
+        outputHeight
+      );
+
+      const context = canvas.getContext("2d", {
+        willReadFrequently: true
+      });
+
+      if (!context) {
+        throw new Error("Could not create video processing canvas.");
+      }
+
+      // Sample a maximum of 60 frames.
+      const frameCount = Math.max(
+        2,
+        Math.min(60, Math.ceil(duration * 3))
+      );
+
+      const frames = [];
+
+      log("Video loaded. Preparing frames.");
+
+      for (let i = 0; i < frameCount; i++) {
+        const timestamp =
+          duration * (i / frameCount);
+
+        await seekVideo(sourceVideo, timestamp);
+
+        context.drawImage(
+          sourceVideo,
+          0,
+          0,
+          outputWidth,
+          outputHeight
+        );
+
+        const ascii = canvasToAscii(
+          canvas,
+          settings
+        );
+
+        frames.push(ascii);
+
+        const progressValue =
+          10 + ((i + 1) / frameCount) * 85;
+
+        setEngineProgress(
+          progressValue,
+          `Processing frame ${i + 1} of ${frameCount}...`
+        );
+
+        if (i % 5 === 0) {
+          await wait(10);
+        }
+      }
+
+      if (!frames.length) {
+        throw new Error("No video frames were generated.");
+      }
+
+      currentFrames = frames;
+      currentFrameIndex = 0;
+
+      sourceVideo.pause();
+
+      displayVideoFrame(0);
+
+      setEngineProgress(
+        100,
+        "Video generation complete."
+      );
+
+      log(
+        `Video converted successfully: ${frames.length} frames.`
+      );
+
+      return frames;
+
+    } finally {
+      sourceVideo.pause();
+
+      // Keep the source video available for playback
+      // and release its URL when another video is loaded.
+    }
+  }
+
+  // ---------- PART 2 COMPLETE ----------
+  // PART 3 WILL ADD:
+  // PLAYBACK, EXPORTS, BUTTON EVENTS,
+  // ACCESS INITIALIZATION AND KAKASHI ARTWORK.
+   /* =========================================
+     DADUANA STUDIO
+     COMPLETE JAVASCRIPT — PART 3 OF 3
+     PLAYBACK + EXPORTS + EVENTS + STARTUP
+  ========================================= */
+
+  // ---------- EXTRA ELEMENTS ----------
+
+  const fxCanvas = $("fxCanvas");
+  const playback = document.querySelector(".playback");
+
+  let fireworksAnimation = null;
+  let fireworksParticles = [];
+
+  // ---------- OUTPUT CONTROLS ----------
+
+  function setOutputControls(kind) {
+    const hasOutput = kind === "image" || kind === "video";
+    const isVideo = kind === "video";
+
+    if (saveTxtBtn) saveTxtBtn.disabled = !hasOutput;
+    if (savePngBtn) savePngBtn.disabled = !hasOutput;
+    if (exportImageBtn) exportImageBtn.disabled = !hasOutput;
+
+    if (saveVideoBtn) saveVideoBtn.disabled = !isVideo;
+    if (exportVideoBtn) exportVideoBtn.disabled = !isVideo;
+
+    if (playBtn) playBtn.disabled = !isVideo;
+    if (progress) progress.disabled = !isVideo;
+    if (restartBtn) restartBtn.disabled = !hasOutput;
+
+    if (playback) {
+      playback.classList.toggle("hidden", !isVideo);
+    }
+  }
+
+  // ---------- DISPLAY ASCII ----------
+
+  function displayAscii(text) {
+    currentImageText = text;
+    lastOutputKind = "image";
+
+    if (asciiOutput) {
+      asciiOutput.textContent = text;
+      asciiOutput.classList.remove("hidden");
+    }
+
+    if (placeholder) placeholder.classList.add("hidden");
+    if (kakashiPortrait) kakashiPortrait.classList.add("hidden");
+
+    if (outputStatus) {
+      outputStatus.textContent = "IMAGE GENERATED";
+    }
+
+    setOutputControls("image");
+  }
+
+  // ---------- DISPLAY VIDEO FRAME ----------
+
+  function displayVideoFrame(index) {
+    if (!currentFrames.length) return;
+
+    currentFrameIndex = Math.max(
+      0,
+      Math.min(currentFrames.length - 1, index)
+    );
+
+    currentImageText = currentFrames[currentFrameIndex];
+    lastOutputKind = "video";
+
+    if (asciiOutput) {
+      asciiOutput.textContent = currentImageText;
+      asciiOutput.classList.remove("hidden");
+    }
+
+    if (placeholder) placeholder.classList.add("hidden");
+    if (kakashiPortrait) kakashiPortrait.classList.add("hidden");
+
+    if (progress) {
+      progress.max = currentFrames.length - 1;
+      progress.value = currentFrameIndex;
+    }
+
+    if (timeLabel) {
+      const time = videoDuration *
+        (currentFrameIndex / Math.max(1, currentFrames.length - 1));
+
+      timeLabel.textContent =
+        formatTime(time) + " / " + formatTime(videoDuration);
+    }
+
+    if (outputStatus) {
+      outputStatus.textContent = "VIDEO GENERATED";
+    }
+
+    setOutputControls("video");
+  }
+
+  // ---------- PLAYBACK ----------
+
+  function stopPlayback() {
+    if (animationTimer) {
+      clearInterval(animationTimer);
+      animationTimer = null;
+    }
+
+    isPlaying = false;
+
+    if (playBtn) {
+      playBtn.textContent = "▶ Play";
+    }
+  }
+
+  function startPlayback() {
+    if (!currentFrames.length) return;
+
+    stopPlayback();
+
+    if (currentFrameIndex >= currentFrames.length - 1) {
+      displayVideoFrame(0);
+    }
+
+    isPlaying = true;
+
+    if (playBtn) {
+      playBtn.textContent = "Ⅱ Pause";
+    }
+
+    const frameDelay = Math.max(
+      40,
+      (videoDuration * 1000) / currentFrames.length
+    );
+
+    animationTimer = setInterval(() => {
+      if (currentFrameIndex >= currentFrames.length - 1) {
+        stopPlayback();
+        return;
+      }
+
+      displayVideoFrame(currentFrameIndex + 1);
+    }, frameDelay);
+  }
+
+  function togglePlayback() {
+    if (isPlaying) {
+      stopPlayback();
+    } else {
+      startPlayback();
+    }
+  }
+
+  // ---------- RESTART ----------
+
+  function restartOutput() {
+    stopPlayback();
+
+    if (lastOutputKind === "video" && currentFrames.length) {
+      displayVideoFrame(0);
+      return;
+    }
+
+    if (lastOutputKind === "image" && currentImageText) {
+      displayAscii(currentImageText);
+    }
+  }
+
+  // ---------- CLEAR OUTPUT ----------
+
+  function clearOutput() {
+    stopPlayback();
+
+    currentImageText = "";
+    currentFrames = [];
+    currentFrameIndex = 0;
+    videoDuration = 0;
+    lastOutputKind = "";
+
+    if (asciiOutput) {
+      asciiOutput.textContent = "";
+      asciiOutput.classList.add("hidden");
+    }
+
+    if (placeholder) placeholder.classList.remove("hidden");
+    if (kakashiPortrait) kakashiPortrait.classList.remove("hidden");
+
+    if (progress) {
+      progress.value = 0;
+      progress.max = 100;
+    }
+
+    if (timeLabel) {
+      timeLabel.textContent = "00:00 / 00:00";
+    }
+
+    if (outputStatus) {
+      outputStatus.textContent = "READY";
+    }
+
+    setOutputControls("");
+
+    setMessage(generationMessage, "Output cleared.");
+
+    setEngineProgress(0, "Ready");
+  }
+
+  // ---------- TEXT EXPORT ----------
+
+  function downloadFile(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportText() {
+    if (!currentImageText) return;
+
+    downloadFile(
+      currentImageText,
+      "daduana-studio.txt",
+      "text/plain;charset=utf-8"
+    );
+  }
+
+  // ---------- PNG EXPORT ----------
+
+  function exportPNG() {
+    if (!currentImageText || !renderCanvas) return;
+
+    const lines = currentImageText.split("\n");
+
+    const fontSize = 10;
+    const lineHeight = 12;
+    const padding = 30;
+
+    const maxLength = Math.max(
+      1,
+      ...lines.map(line => line.length)
+    );
+
+    const canvas = renderCanvas;
+
+    canvas.width = maxLength * fontSize * 0.62 + padding * 2;
+    canvas.height = lines.length * lineHeight + padding * 2;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    context.fillStyle = "#090617";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    context.font = `${fontSize}px monospace`;
+    context.textBaseline = "top";
+    context.fillStyle = "#c9a7ff";
+
+    lines.forEach((line, index) => {
+      context.fillText(
+        line,
+        padding,
+        padding + index * lineHeight
+      );
+    });
+
+    const url = canvas.toDataURL("image/png");
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "daduana-studio.png";
+    link.click();
+  }
+
+  // ---------- VIDEO EXPORT ----------
+
+  async function exportVideo() {
+    if (!currentFrames.length || !renderCanvas) return;
+
+    if (!window.MediaRecorder || !renderCanvas.captureStream) {
+      setMessage(
+        generationMessage,
+        "Video export is not supported by this browser."
+      );
+      return;
+    }
+
+    stopPlayback();
+
+    const lines = currentFrames[0].split("\n");
+
+    const fontSize = 10;
+    const lineHeight = 12;
+    const padding = 30;
+
+    const width = Math.max(
+      300,
+      Math.max(...lines.map(line => line.length)) *
+        fontSize * 0.62 + padding * 2
+    );
+
+    const height = Math.max(
+      200,
+      lines.length * lineHeight + padding * 2
+    );
+
+    renderCanvas.width = width;
+    renderCanvas.height = height;
+
+    const context = renderCanvas.getContext("2d");
+
+    if (!context) return;
+
+    const stream = renderCanvas.captureStream(3);
+
+    let recorder;
+
+    try {
+      recorder = new MediaRecorder(stream, {
+        mimeType: MediaRecorder.isTypeSupported("video/webm")
+          ? "video/webm"
+          : ""
+      });
+    } catch (error) {
+      stream.getTracks().forEach(track => track.stop());
+
+      setMessage(
+        generationMessage,
+        "Could not start video export."
+      );
+
+      return;
+    }
+
+    const chunks = [];
+
+    recorder.ondataavailable = event => {
+      if (event.data && event.data.size > 0) {
+        chunks.push(event.data);
+      }
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, {
+        type: "video/webm"
+      });
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "daduana-studio.webm";
+      link.click();
+
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      stream.getTracks().forEach(track => track.stop());
+
+      setMessage(
+        generationMessage,
+        "Video exported successfully."
+      );
+    };
+
+    recorder.start();
+
+    for (let i = 0; i < currentFrames.length; i++) {
+      const frameLines = currentFrames[i].split("\n");
+
+      context.fillStyle = "#090617";
+      context.fillRect(0, 0, width, height);
+
+      context.fillStyle = "#c9a7ff";
+      context.font = `${fontSize}px monospace`;
+      context.textBaseline = "top";
+
+      frameLines.forEach((line, index) => {
+        context.fillText(
+          line,
+          padding,
+          padding + index * lineHeight
+        );
+      });
+
+      await wait(1000 / 3);
+    }
+
+    recorder.stop();
+  }
+
+  // ---------- FILE SELECTION ----------
+
+  function handleFileSelection() {
+    const file = mediaFile?.files?.[0];
+
+    selectedFile = file || null;
+
+    if (!file) {
+      setMessage(fileInfo, "No file selected.");
+
+      if (convertBtn) convertBtn.disabled = true;
+      return;
+    }
+
+    const correctType =
+      selectedKind === "video"
+        ? file.type.startsWith("video/")
+        : file.type.startsWith("image/");
+
+    if (!correctType) {
+      selectedFile = null;
+
+      if (convertBtn) convertBtn.disabled = true;
+
+      setMessage(
+        fileInfo,
+        "Choose the correct file type."
+      );
+
+      return;
+    }
+
+    if (file.size > 100 * 1024 * 1024) {
+      selectedFile = null;
+
+      if (convertBtn) convertBtn.disabled = true;
+
+      setMessage(
+        fileInfo,
+        "File is too large. Maximum size is 100 MB."
+      );
+
+      return;
+    }
+
+    setMessage(
+      fileInfo,
+      `${file.name} • ${(file.size / (1024 * 1024)).toFixed(2)} MB`
+    );
+
+    if (convertBtn) convertBtn.disabled = false;
+  }
+
+  // ---------- GENERATION BUTTON ----------
+
+  async function runGeneration() {
+    if (isGenerating) return;
+
+    if (!selectedFile) {
+      setMessage(
+        generationMessage,
+        "Please select a file first."
+      );
+      return;
+    }
+
+    if (!canGenerate(selectedKind)) return;
+
+    isGenerating = true;
+
+    if (convertBtn) {
+      convertBtn.disabled = true;
+      convertBtn.textContent = "Processing...";
+    }
+
+    setMessage(generationMessage, "Generation started.");
+
+    setEngineProgress(0, "Starting engine...");
+    log("Generation started.");
+
+    try {
+      if (selectedKind === "video") {
+        await generateVideo(selectedFile);
+      } else {
+        await generateImage(selectedFile);
+      }
+
+      commitGeneration();
+
+      setMessage(
+        generationMessage,
+        "Generation completed successfully."
+      );
+
+    } catch (error) {
+      console.error(error);
+
+      setMessage(
+        generationMessage,
+        error.message || "Something went wrong."
+      );
+
+      setEngineProgress(0, "Generation failed.");
+      log("Error: " + error.message);
+
+    } finally {
+      isGenerating = false;
+
+      if (convertBtn) {
+        convertBtn.disabled = !selectedFile;
+        convertBtn.textContent = "Generate";
+      }
+    }
+  }
+
+  // ---------- FULLSCREEN ----------
+
+  function toggleFullscreen() {
+    if (!stage) return;
+
+    if (!document.fullscreenElement) {
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  // ---------- ACCENT COLOR ----------
+
+  function applyAccent(value) {
+    if (!value) return;
+
+    document.documentElement.style.setProperty(
+      "--accent",
+      value
+    );
+
+    writeStorage(STORAGE.accent, value);
+  }
+
+  function restoreAccent() {
+    const saved = readStorage(STORAGE.accent, "");
+
+    if (saved) {
+      applyAccent(saved);
+    }
+
+    if (adminAccent && saved) {
+      adminAccent.value = saved;
+    }
+  }
+
+  // ---------- KAKASHI SHOWCASE ----------
+
+  function buildKakashiPortrait() {
+    if (!kakashiPortrait) return;
+
+    const art = [
+      "             .-==========-.",
+      "          .-'   _______    '-.",
+      "        .'     /       \\      '.",
+      "       /      /  _____  \\       \\",
+      "      |      |  /     \\  |       |",
+      "      |      | |  ◉  ◉ | |       |",
+      "      |      |  \\_____/  |       |",
+      "       \\      \\   ___   /       /",
+      "        '.     '._|||_.'      .'",
+      "          '-.     |||      .-'",
+      "             |\\   |||   /|",
+      "             | \\  |||  / |",
+      "             |  \\ ||| /  |",
+      "             |   \\|||/   |",
+      "             |    |||    |",
+      "             |   /|||\\   |",
+      "             |  / ||| \\  |",
+      "             |_/  |||  \\_|",
+      "                 /|||\\",
+      "                /_|||_\\"
+    ];
+
+    kakashiPortrait.textContent = art.join("\n");
+  }
+
+  // ---------- FIREWORKS ----------
+
+  function startFireworks() {
+    if (!fxCanvas) return;
+
+    stopFireworks();
+
+    const context = fxCanvas.getContext("2d");
+
+    if (!context) return;
+
+    const resize = () => {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    };
+
+    resize();
+
+    window.addEventListener("resize", resize);
+
+    fireworksParticles = [];
+
+    for (let i = 0; i < 100; i++) {
+      fireworksParticles.push({
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        vx: (Math.random() - 0.5) * 5,
+        vy: (Math.random() - 0.5) * 5,
+        life: 50 + Math.random() * 50,
+        hue: Math.random() * 360
+      });
+    }
+
+    function animate() {
+      context.clearRect(
+        0,
+        0,
+        fxCanvas.width,
+        fxCanvas.height
+      );
+
+      fireworksParticles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.life--;
+
+        context.beginPath();
+
+        context.fillStyle =
+          `hsl(${particle.hue},100%,65%)`;
+
+        context.arc(
+          particle.x,
+          particle.y,
+          2,
+          0,
+          Math.PI * 2
+        );
+
+        context.fill();
+      });
+
+      fireworksParticles = fireworksParticles.filter(
+        particle => particle.life > 0
+      );
+
+      if (fireworksParticles.length < 30) {
+        for (let i = 0; i < 50; i++) {
+          fireworksParticles.push({
+            x: Math.random() * fxCanvas.width,
+            y: Math.random() * fxCanvas.height,
+            vx: (Math.random() - 0.5) * 5,
+            vy: (Math.random() - 0.5) * 5,
+            life: 50 + Math.random() * 50,
+            hue: Math.random() * 360
+          });
+        }
+      }
+
+      fireworksAnimation = requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+
+  function stopFireworks() {
+    if (fireworksAnimation) {
+      cancelAnimationFrame(fireworksAnimation);
+      fireworksAnimation = null;
+    }
+
+    if (fxCanvas) {
+      const context = fxCanvas.getContext("2d");
+
+      if (context) {
+        context.clearRect(
+          0,
+          0,
+          fxCanvas.width,
+          fxCanvas.height
+        );
+      }
+    }
+
+    fireworksParticles = [];
+  }
+
+  // ---------- EVENT LISTENERS ----------
+
+  if (unlockBtn) {
+    unlockBtn.addEventListener("click", unlockAccess);
+  }
+
+  if (accessCode) {
+    accessCode.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        unlockAccess();
+      }
+    });
+  }
+
+  if (mediaFile) {
+    mediaFile.addEventListener(
+      "change",
+      handleFileSelection
+    );
+  }
+
+  if (convertBtn) {
+    convertBtn.addEventListener(
+      "click",
+      runGeneration
+    );
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      setKind(tab.dataset.kind);
+    });
+  });
+
+  if (playBtn) {
+    playBtn.addEventListener(
+      "click",
+      togglePlayback
+    );
+  }
+
+  if (progress) {
+    progress.addEventListener("input", () => {
+      stopPlayback();
+
+      if (currentFrames.length) {
+        displayVideoFrame(Number(progress.value));
+      }
+    });
+  }
+
+  if (restartBtn) {
+    restartBtn.addEventListener("click", restartOutput);
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", clearOutput);
+  }
+
+  if (saveTxtBtn) {
+    saveTxtBtn.addEventListener("click", exportText);
+  }
+
+  if (savePngBtn) {
+    savePngBtn.addEventListener("click", exportPNG);
+  }
+
+  if (exportImageBtn) {
+    exportImageBtn.addEventListener("click", exportPNG);
+  }
+
+  if (saveVideoBtn) {
+    saveVideoBtn.addEventListener("click", exportVideo);
+  }
+
+  if (exportVideoBtn) {
+    exportVideoBtn.addEventListener("click", exportVideo);
+  }
+
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener(
+      "click",
+      toggleFullscreen
+    );
+  }
+
+  if (changeAccessBtn) {
+    changeAccessBtn.addEventListener("click", showGate);
+  }
+
+  if (adminAccent) {
+    adminAccent.addEventListener("input", event => {
+      applyAccent(event.target.value);
+    });
+  }
+
+  if (resetAccentBtn) {
+    resetAccentBtn.addEventListener("click", () => {
+      applyAccent("#a855f7");
+
+      if (adminAccent) {
+        adminAccent.value = "#a855f7";
+      }
+    });
+  }
+
+  if (closeAreebaWelcome) {
+    closeAreebaWelcome.addEventListener(
+      "click",
+      hideAreebaWelcome
+    );
+  }
+
+  // ---------- INITIAL PAGE SETUP ----------
+
+  buildKakashiPortrait();
+
+  restoreAccent();
+
+  setOutputControls("");
+
+  setKind("image");
+
+  if (restoreTokenAccess()) {
+    showDashboard();
+  } else {
+    showGate();
+  }
+
+})();
