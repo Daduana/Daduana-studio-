@@ -1242,7 +1242,9 @@ select:focus-visible {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-
+#areebaWelcome.hidden {
+  display: none !important;
+   }
 .areeba-card {
   position: relative;
   width: min(100%, 430px);
