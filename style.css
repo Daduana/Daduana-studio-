@@ -1581,28 +1581,66 @@ footer {
 #placeholder.hidden {
   display: none !important;
 }
-/* AUTO-FIT IMAGE PREVIEW */
 
+/* =====================================
+   DADUANA STUDIO - PREVIEW FIX
+===================================== */
+
+/* Larger live preview */
 #stage {
-  aspect-ratio: var(--media-ratio, 16 / 10);
-  height: auto;
-  max-height: 650px;
+  width: 100% !important;
+  height: clamp(360px, 65vh, 650px) !important;
+  min-height: 360px !important;
+  max-height: 650px !important;
+  aspect-ratio: auto !important;
 }
 
-/* ANDROID FULLSCREEN FALLBACK */
+/* ASCII artwork */
+#asciiOutput {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto !important;
+  white-space: pre;
+  line-height: 1.05 !important;
+}
+
+/* Mobile preview */
+@media (max-width: 650px) {
+  #stage {
+    height: clamp(340px, 58vh, 560px) !important;
+    min-height: 340px !important;
+  }
+}
+
+/* Android fullscreen fallback */
 body.stage-fullscreen-fallback {
   overflow: hidden !important;
 }
 
+/* Remove animation transform blocking fullscreen */
+body.stage-fullscreen-fallback #app {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Fullscreen preview */
 body.stage-fullscreen-fallback #stage {
+  display: flex !important;
   position: fixed !important;
   inset: 0 !important;
   z-index: 99999 !important;
+
   width: 100vw !important;
+  height: 100vh !important;
   height: 100dvh !important;
+
   max-height: none !important;
   min-height: 0 !important;
   aspect-ratio: auto !important;
+
+  border: 0 !important;
   border-radius: 0 !important;
+  overflow: hidden !important;
+
   background: #07050f !important;
 }
