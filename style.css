@@ -1581,3 +1581,10 @@ footer {
 #placeholder.hidden {
   display: none !important;
 }
+/* AUTO-FIT IMAGE PREVIEW */
+
+#stage {
+  aspect-ratio: var(--media-ratio, 16 / 10);
+  height: auto;
+  max-height: 650px;
+}
