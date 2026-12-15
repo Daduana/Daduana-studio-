@@ -156,20 +156,21 @@
       </div>
 
     </aside>
+
   </section>
 
   <section class="code-panel panel">
     <div class="code-title">
-      <i></i> RENDER ENGINE
-      <span>LIVE SYSTEM</span>
+      <i></i> LIVE RENDER ACTIVITY
+      <span id="engineStatus">STANDBY</span>
     </div>
 
-    <pre>function renderAscii(frame) {
-  const pixels = samplePixels(frame);
-  const grayscale = calculateLuminance(pixels);
-  const characters = mapBrightness(grayscale);
-  drawProgressiveFrame(characters);
-}</pre>
+    <div class="engine-progress">
+      <div id="engineProgress"></div>
+    </div>
+
+    <pre id="engineLog">[SYSTEM] Daduana Studio engine ready.
+[WAITING] Select an image or video to begin.</pre>
   </section>
 
   <footer>MADE WITH ♥ FOR DADUANA · STUDIO</footer>
@@ -180,5 +181,5 @@
 
 <script src="script.js"></script>
 </body>
-        </html>
-  
+      </html>
+      
