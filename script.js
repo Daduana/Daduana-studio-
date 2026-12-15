@@ -1573,11 +1573,7 @@ async function toggleFullscreen() {
    
 
 
-    // Use the CSS fallback below.
-  }
-
-  document.body.classList.add("stage-fullscreen-fallback");
-}
+    
    
    
   
