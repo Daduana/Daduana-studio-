@@ -1915,21 +1915,7 @@ if (audioToggle) {
   }
 
 
-  if (savePngBtn) {
-    savePngBtn.addEventListener("click", exportPNG);
-  }
 
-  if (exportImageBtn) {
-    exportImageBtn.addEventListener("click", exportPNG);
-  }
-
-  if (saveVideoBtn) {
-    saveVideoBtn.addEventListener("click", exportVideo);
-  }
-
-  if (exportVideoBtn) {
-    exportVideoBtn.addEventListener("click", exportVideo);
-  }
 
   if (fullscreenBtn) {
     fullscreenBtn.addEventListener(
