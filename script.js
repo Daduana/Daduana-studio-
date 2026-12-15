@@ -942,5 +942,42 @@ async function recordVideo() {
       });
     }
 
-    if (video.ended) {
+          recorder.stop();
+      return;
+    }
+
+    requestAnimationFrame(paint);
+  }
+
+  recorder.onstop = () => {
+    recording = false;
+
+    stream.getTracks().forEach(track => track.stop());
+
+    if (audioStream) {
+      audioStream.getTracks().forEach(track => track.stop());
+    }
+
+    if (parts.length) {
+      download(
+        new Blob(parts, { type: "video/webm" }),
+        "daduana-ascii.webm"
+      );
+    }
+
+    video.muted = oldMuted;
+    video.currentTime = oldTime;
+
+    if (!wasPaused) {
+      video.play().catch(() => {});
+    }
+  };
+
+  paint();
+}
+
+$("saveVideoBtn").onclick = recordVideo;
+$("exportVideoBtn").onclick = recordVideo;
+
+/* END OF DADUANA STUDIO ENGINE */
  
