@@ -694,4 +694,882 @@ select:focus-visible {
    END OF CSS PART 1
    PART 2 CONTINUES BELOW THIS SECTION
 ========================================= */
-                    
+         
+/* =========================================
+   DADUANA STUDIO — CSS PART 2 OF 2
+========================================= */
+
+/* =========================================
+   VIEWER PANEL
+========================================= */
+
+.viewer {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.viewer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.viewer-head h2 {
+  font-size: 15px;
+  font-weight: 850;
+}
+
+#fullscreenBtn {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(168, 85, 247, 0.09);
+  color: #dec7ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 230px;
+  max-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(173, 120, 255, 0.23);
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at center, rgba(74, 39, 111, 0.25), transparent 65%),
+    #07050f;
+}
+
+#placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 15px;
+  text-align: center;
+}
+
+.placeholder-symbol {
+  color: var(--purple-light);
+  font-size: 32px;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+}
+
+#placeholder p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   KAKASHI SHOWCASE
+========================================= */
+
+.kakashi-showcase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(95, 53, 155, 0.23), transparent 58%),
+    linear-gradient(145deg, #100a20, #080713);
+}
+
+.kakashi-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  border-radius: 50%;
+  box-shadow: 0 0 55px rgba(168, 85, 247, 0.09);
+  pointer-events: none;
+}
+
+#kakashiPortrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+#kakashiPortrait pre,
+#kakashiPortrait .kakashi-art {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  color: #d8d3e8;
+  font-family: "Courier New", monospace;
+  font-size: clamp(5px, 1.15vw, 11px);
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: pre;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+}
+
+.showcase-label {
+  position: absolute;
+  left: 15px;
+  bottom: 12px;
+  z-index: 2;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.showcase-name {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ASCII OUTPUT
+========================================= */
+
+#asciiOutput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  overflow: auto;
+  padding: 10px;
+  margin: 0;
+  color: #e8e5f2;
+  background: #05050a;
+  font-family: "Courier New", monospace;
+  font-size: clamp(3px, 0.62vw, 8px);
+  line-height: 1.05;
+  font-weight: 700;
+  white-space: pre;
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--purple) #110d1c;
+}
+
+#renderCanvas {
+  display: none;
+}
+
+#sourceVideo {
+  display: none;
+}
+
+/* =========================================
+   PLAYBACK CONTROLS
+========================================= */
+
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 2px 5px;
+}
+
+#playBtn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 12px;
+  color: white;
+  background: rgba(168, 85, 247, 0.17);
+  font-size: 14px;
+}
+
+#progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--purple-light);
+  cursor: pointer;
+}
+
+#timeLabel {
+  min-width: 65px;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 10px;
+  text-align: right;
+}
+
+.audio-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.actions button {
+  min-height: 39px;
+  padding: 8px 9px;
+  border: 1px solid rgba(173, 120, 255, 0.22);
+  border-radius: 10px;
+  color: #e7d8ff;
+  background: rgba(168, 85, 247, 0.08);
+  font-size: 10px;
+  font-weight: 750;
+  transition: 0.2s ease;
+}
+
+.actions button:hover {
+  border-color: var(--cyan);
+  background: rgba(69, 230, 255, 0.08);
+}
+
+/* =========================================
+   OUTPUT INFORMATION PANEL
+========================================= */
+
+.output-panel {
+  margin-top: 20px;
+}
+
+.output-panel .panel-heading {
+  margin-bottom: 16px;
+}
+
+.info-card {
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(173, 120, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(8, 6, 18, 0.38);
+}
+
+.info-card strong {
+  display: block;
+  color: #e8d8ff;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.info-card p,
+.info-card span {
+  color: var(--muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.info-card button {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border: 1px solid rgba(69, 230, 255, 0.22);
+  border-radius: 8px;
+  color: var(--cyan);
+  background: rgba(69, 230, 255, 0.07);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* =========================================
+   ADMIN CONTROLS
+========================================= */
+
+#adminControls {
+  padding: 15px;
+  margin-top: 15px;
+  border: 1px solid rgba(255, 85, 200, 0.25);
+  border-radius: 13px;
+  background: rgba(255, 85, 200, 0.055);
+}
+
+#adminControls h3 {
+  color: #f0b5ff;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+#adminControls label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+#adminAccent {
+  width: 100%;
+  height: 35px;
+  display: block;
+  margin-bottom: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#resetAccentBtn {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(168, 85, 247, 0.12);
+  font-size: 10px;
+}
+
+/* =========================================
+   ENGINE LOG PANEL
+========================================= */
+
+.code-panel {
+  margin-top: 20px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.code-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: #e9dcff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+#engineStatus {
+  color: var(--success);
+  font-size: 10px;
+}
+
+.engine-progress {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#engineProgress {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  box-shadow: 0 0 12px rgba(69, 230, 255, 0.5);
+  transition: width 0.25s ease;
+}
+
+#engineLog {
+  max-height: 150px;
+  overflow: auto;
+  margin-top: 12px;
+  color: #a99abf;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TOKEN SHOP — INSIDE DASHBOARD
+========================================= */
+
+.shop-section {
+  margin-top: 22px;
+  padding: 23px;
+  scroll-margin-top: 20px;
+}
+
+.shop-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.shop-heading h2 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.shop-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.package {
+  position: relative;
+  min-width: 0;
+  padding: 17px 13px;
+  border: 1px solid rgba(173, 120, 255, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(
+    155deg,
+    rgba(40, 26, 67, 0.78),
+    rgba(12, 9, 23, 0.82)
+  );
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.package:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple-light);
+}
+
+.package.popular {
+  border-color: rgba(69, 230, 255, 0.5);
+  box-shadow: 0 0 22px rgba(69, 230, 255, 0.08);
+}
+
+.popular-label {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  color: #07151a;
+  background: var(--cyan);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.package-label {
+  color: #c8b4e7;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.price {
+  margin: 9px 0;
+  color: white;
+  font-size: clamp(21px, 2.5vw, 29px);
+  font-weight: 900;
+}
+
+.package p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.package a {
+  display: block;
+  margin-top: 14px;
+  padding: 9px 7px;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 9px;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.12);
+  text-align: center;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.package a:hover {
+  color: white;
+  border-color: var(--cyan);
+  background: rgba(69, 230, 255, 0.1);
+}
+
+.shop-contact,
+.shop-note {
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* =========================================
+   AREEBA WELCOME OVERLAY
+========================================= */
+
+#areebaWelcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: rgba(5, 3, 13, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.areeba-card {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 35px 27px;
+  text-align: center;
+  border-color: rgba(255, 85, 200, 0.38);
+  box-shadow:
+    0 0 55px rgba(255, 85, 200, 0.17),
+    0 20px 70px rgba(0, 0, 0, 0.5);
+  animation: areebaEnter 0.65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.areeba-heart {
+  color: #ff6bcf;
+  font-size: 42px;
+  text-shadow: 0 0 24px rgba(255, 85, 200, 0.75);
+  animation: heartBeat 1.5s infinite;
+}
+
+.areeba-card h2 {
+  margin: 13px 0 9px;
+  color: white;
+  font-size: clamp(23px, 6vw, 32px);
+  font-weight: 950;
+  background: linear-gradient(90deg, #fff, #ff9ee2, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.areeba-card p {
+  color: #c4b5d8;
+  font-size: 12px;
+}
+
+.areeba-badge {
+  display: inline-block;
+  margin: 16px 0 5px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 85, 200, 0.35);
+  border-radius: 30px;
+  color: #ff9ee2;
+  background: rgba(255, 85, 200, 0.09);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.areeba-signature {
+  margin-top: 17px;
+  color: #f5a6df;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  padding: 25px 10px 5px;
+  color: #756783;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   FULLSCREEN VIEWER
+========================================= */
+
+#stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+#stage:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes gateEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dashboardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.12); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.08); }
+}
+
+@keyframes areebaEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.15fr);
+    gap: 13px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .packages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .access-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .access-strip .small-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  #app {
+    padding: 13px 12px 35px;
+  }
+
+  .topbar {
+    min-height: 59px;
+    padding: 10px 13px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .brand-symbol {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .system-status {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+
+  .hero {
+    padding: 27px 3px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .access-strip {
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .access-stat span:first-child {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .access-stat strong,
+  .access-stat #accessLabel,
+  .access-stat #usageStatus,
+  .access-stat #remainingCount {
+    font-size: 11px;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .viewer {
+    grid-row: 1;
+  }
+
+  .controls {
+    grid-row: 2;
+  }
+
+  #stage {
+    min-height: 210px;
+  }
+
+  #asciiOutput {
+    font-size: clamp(3px, 1.1vw, 6px);
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .packages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .shop-section {
+    padding: 16px;
+  }
+
+  .shop-heading h2 {
+    font-size: 16px;
+  }
+
+  .package {
+    padding: 14px 11px;
+  }
+
+  .price {
+    font-size: 23px;
+  }
+
+  .code-panel {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .gate-card {
+    padding: 29px 20px;
+  }
+
+  .access-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .access-strip .small-btn {
+    grid-column: 1 / -1;
+  }
+
+  .packages {
+    grid-template-columns: 1fr;
+  }
+
+  .package {
+    padding: 16px;
+  }
+
+  .playback {
+    gap: 7px;
+  }
+
+  #timeLabel {
+    min-width: 53px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   END OF DADUANA STUDIO CSS
+========================================= */
+     
