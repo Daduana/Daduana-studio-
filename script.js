@@ -1205,142 +1205,139 @@ stage.style.setProperty(
 
   // ---------- PNG EXPORT ----------
 
-  function exportPNG() {
-    if (!currentImageText || !renderCanvas) return;
-
-    const lines = currentImageText.split("\n");
-
-    const fontSize = 10;
-    const lineHeight = 12;
-    const padding = 30;
-
-    const maxLength = Math.max(
-      1,
-      ...lines.map(line => line.length)
-    );
-
-    const canvas = renderCanvas;
-
-    canvas.width = maxLength * fontSize * 0.62 + padding * 2;
-    canvas.height = lines.length * lineHeight + padding * 2;
-
-    const context = canvas.getContext("2d");
-
-    if (!context) return;
-
-    context.fillStyle = "#090617";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-
-    context.font = `${fontSize}px monospace`;
-    context.textBaseline = "top";
-    context.fillStyle = "#c9a7ff";
-
-    lines.forEach((line, index) => {
-      context.fillText(
-        line,
-        padding,
-        padding + index * lineHeight
-      );
-    });
-
-    const url = canvas.toDataURL("image/png");
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "daduana-studio.png";
-    link.click();
+function exportPNG() {
+  if (!currentImageText || !renderCanvas) {
+    setMessage(generationMessage, "Generate artwork first.");
+    return;
   }
 
+  const lines = currentImageText.split("\n");
+  const fontSize = 10;
+  const lineHeight = 12;
+  const padding = 30;
+
+  const maxLength = Math.max(1, ...lines.map(line => line.length));
+
+  const canvas = renderCanvas;
+  canvas.width = Math.ceil(maxLength * fontSize * 0.62 + padding * 2);
+  canvas.height = lines.length * lineHeight + padding * 2;
+
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  context.fillStyle = "#090617";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  context.font = `${fontSize}px monospace`;
+  context.textBaseline = "top";
+  context.fillStyle = "#c9a7ff";
+
+  lines.forEach((line, index) => {
+    context.fillText(line, padding, padding + index * lineHeight);
+  });
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      setMessage(generationMessage, "PNG export failed.");
+      return;
+    }
+
+    downloadFile(blob, "daduana-studio.png", "image/png");
+    setMessage(generationMessage, "PNG export ready.");
+  }, "image/png");
+}
+   
+  
   // ---------- VIDEO EXPORT ----------
 
-  async function exportVideo() {
-    if (!currentFrames.length || !renderCanvas) return;
+  
+async function exportVideo() {
+  if (!currentFrames.length || !renderCanvas) {
+    setMessage(generationMessage, "Generate a video first.");
+    return;
+  }
 
-    if (!window.MediaRecorder || !renderCanvas.captureStream) {
-      setMessage(
-        generationMessage,
-        "Video export is not supported by this browser."
-      );
+  if (!window.MediaRecorder || !renderCanvas.captureStream) {
+    setMessage(generationMessage, "Video export is not supported by this browser.");
+    return;
+  }
+
+  stopPlayback();
+
+  const lines = currentFrames[0].split("\n");
+  const fontSize = 10;
+  const lineHeight = 12;
+  const padding = 30;
+
+  const width = Math.max(
+    300,
+    Math.ceil(Math.max(...lines.map(line => line.length)) * fontSize * 0.62 + padding * 2)
+  );
+
+  const height = Math.max(
+    200,
+    lines.length * lineHeight + padding * 2
+  );
+
+  renderCanvas.width = width;
+  renderCanvas.height = height;
+
+  const context = renderCanvas.getContext("2d");
+  if (!context) return;
+
+  const stream = renderCanvas.captureStream(3);
+  let recorder;
+
+  try {
+    const formats = [
+      "video/webm;codecs=vp9",
+      "video/webm;codecs=vp8",
+      "video/webm"
+    ];
+
+    const supportedFormat = formats.find(
+      type => MediaRecorder.isTypeSupported(type)
+    );
+
+    recorder = supportedFormat
+      ? new MediaRecorder(stream, { mimeType: supportedFormat })
+      : new MediaRecorder(stream);
+
+  } catch (error) {
+    stream.getTracks().forEach(track => track.stop());
+    setMessage(generationMessage, "Could not start video export.");
+    return;
+  }
+
+  const chunks = [];
+
+  recorder.ondataavailable = event => {
+    if (event.data && event.data.size > 0) {
+      chunks.push(event.data);
+    }
+  };
+
+  recorder.onerror = () => {
+    stream.getTracks().forEach(track => track.stop());
+    setMessage(generationMessage, "Video export failed.");
+  };
+
+  recorder.onstop = () => {
+    const mimeType = recorder.mimeType || "video/webm";
+    const blob = new Blob(chunks, { type: mimeType });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    if (!blob.size) {
+      setMessage(generationMessage, "Video file is empty.");
       return;
     }
 
-    stopPlayback();
+    downloadFile(blob, "daduana-studio.webm", mimeType);
+    setMessage(generationMessage, "Video export ready.");
+  };
 
-    const lines = currentFrames[0].split("\n");
-
-    const fontSize = 10;
-    const lineHeight = 12;
-    const padding = 30;
-
-    const width = Math.max(
-      300,
-      Math.max(...lines.map(line => line.length)) *
-        fontSize * 0.62 + padding * 2
-    );
-
-    const height = Math.max(
-      200,
-      lines.length * lineHeight + padding * 2
-    );
-
-    renderCanvas.width = width;
-    renderCanvas.height = height;
-
-    const context = renderCanvas.getContext("2d");
-
-    if (!context) return;
-
-    const stream = renderCanvas.captureStream(3);
-
-    let recorder;
-
-    try {
-      recorder = new MediaRecorder(stream, {
-        mimeType: MediaRecorder.isTypeSupported("video/webm")
-          ? "video/webm"
-          : ""
-      });
-    } catch (error) {
-      stream.getTracks().forEach(track => track.stop());
-
-      setMessage(
-        generationMessage,
-        "Could not start video export."
-      );
-
-      return;
-    }
-
-    const chunks = [];
-
-    recorder.ondataavailable = event => {
-      if (event.data && event.data.size > 0) {
-        chunks.push(event.data);
-      }
-    };
-
-    recorder.onstop = () => {
-      const blob = new Blob(chunks, {
-        type: "video/webm"
-      });
-
-      const url = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "daduana-studio.webm";
-      link.click();
-
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-      stream.getTracks().forEach(track => track.stop());
-
-      setMessage(
-        generationMessage,
-        "Video exported successfully."
-      );
-    };
-
+  try {
     recorder.start();
 
     for (let i = 0; i < currentFrames.length; i++) {
@@ -1364,8 +1361,19 @@ stage.style.setProperty(
       await wait(1000 / 3);
     }
 
-    recorder.stop();
+    if (recorder.state === "recording") {
+      recorder.stop();
+    }
+
+  } catch (error) {
+    if (recorder.state === "recording") {
+      recorder.stop();
+    }
+
+    setMessage(generationMessage, "Video export could not finish.");
   }
+}
+   
 
   // ---------- FILE SELECTION ----------
 
@@ -1484,18 +1492,45 @@ stage.style.setProperty(
 
   // ---------- FULLSCREEN ----------
 
-  function toggleFullscreen() {
-    if (!stage) return;
+async function toggleFullscreen() {
+  const element = stage;
 
-    if (!document.fullscreenElement) {
-      if (stage.requestFullscreen) {
-        stage.requestFullscreen().catch(() => {});
+  if (!element) return;
+
+  try {
+    const isFullscreen =
+      document.fullscreenElement ||
+      document.webkitFullscreenElement;
+
+    if (isFullscreen) {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
       }
-    } else if (document.exitFullscreen) {
-      document.exitFullscreen();
+      return;
     }
-  }
 
+    if (element.requestFullscreen) {
+      await element.requestFullscreen();
+    } else if (element.webkitRequestFullscreen) {
+      element.webkitRequestFullscreen();
+    } else {
+      setMessage(
+        generationMessage,
+        "Fullscreen is not supported by this browser."
+      );
+    }
+
+  } catch (error) {
+    setMessage(
+      generationMessage,
+      "Fullscreen could not be opened. Try Chrome."
+    );
+  }
+}
+   
+  
   // ---------- ACCENT COLOR ----------
 
   function applyAccent(value) {
