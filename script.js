@@ -898,11 +898,13 @@ stage.style.setProperty(
       }
 
       
-      // Sample a maximum of 120 frames.
+      
+      // Sample a maximum of 200 frames.
       const frameCount = Math.max(
         2,
-        Math.min(120, Math.ceil(duration * 12))
+        Math.min(200, Math.ceil(duration * 20))
       );
+
 
       const frames = [];
 
