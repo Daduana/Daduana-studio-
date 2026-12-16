@@ -897,10 +897,11 @@ stage.style.setProperty(
         throw new Error("Could not create video processing canvas.");
       }
 
-      // Sample a maximum of 60 frames.
+      
+      // Sample a maximum of 120 frames.
       const frameCount = Math.max(
         2,
-        Math.min(60, Math.ceil(duration * 3))
+        Math.min(120, Math.ceil(duration * 12))
       );
 
       const frames = [];
